@@ -4,7 +4,7 @@
 
 * **Tanggal Update Terakhir:** `[YYYY-MM-DD]`
 * **Fase Aktif:** `[Fase 1: Nama Fase]`
-* **Branch Git Aktif:** `[feat/nama-fitur]`
+* **Branch Git Aktif:** `[Contoh: feat/nama-fitur, atau "-" jika tidak memakai branch]`
 
 ## Sedang Dikerjakan Sekarang
 - [ ] `[Tugas spesifik yang sedang dikerjakan hari ini]`

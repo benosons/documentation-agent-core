@@ -2,7 +2,7 @@
 
 > **Fungsi Dokumen:** Panduan pengalaman pemakai: jenis antarmuka, alur interaksi langkah demi langkah, dan perilaku sistem saat merespons, sebelum masuk ke implementasi. Berlaku untuk antarmuka apa pun yang dipakai manusia, baik layar, perintah, maupun API yang dipakai developer.
 >
-> **Status:** `TEMPLATE` *(pilihan: `TEMPLATE` · `DRAFT` · `FINAL` · `N/A`; arti dan prosedurnya di [`setup.md`](setup.md))*
+> **Status:** `TEMPLATE` *(arti status: [`setup.md`](setup.md))*
 
 ---
 

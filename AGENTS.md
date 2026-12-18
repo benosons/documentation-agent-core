@@ -3,9 +3,10 @@
 File ini dibaca otomatis oleh AI assistant di awal sesi. Isinya hanya penunjuk; aturan lengkap ada di `docs/`.
 
 ## Langkah pertama di setiap sesi: periksa status dokumen
-Jalankan `grep -rn "^> \*\*Status:\*\*" docs/`.
+Cari baris yang diawali `> **Status:**` di semua file `docs/` (contoh: `grep -rn "^> \*\*Status:\*\*" docs/`).
 
-* **Masih ada `TEMPLATE` atau `DRAFT`:** proyek belum selesai disiapkan. Jalankan prosedur di [`docs/setup.md`](docs/setup.md) dan jangan menulis kode aplikasi.
+* **Masih ada `TEMPLATE`:** proyek belum selesai disiapkan. Jalankan prosedur di [`docs/setup.md`](docs/setup.md) dan jangan menulis kode aplikasi.
+* **Tidak ada `TEMPLATE`, tetapi ada `DRAFT`:** ada perubahan spesifikasi yang menunggu persetujuan pengguna. Selesaikan dokumen itu dulu (lihat `docs/setup.md` bagian 8); jangan menulis kode yang bergantung padanya.
 * **Semua `FINAL` atau `N/A`:** lanjut ke bagian di bawah.
 
 ## Wajib dibaca sebelum mengedit kode
@@ -16,8 +17,8 @@ Jalankan `grep -rn "^> \*\*Status:\*\*" docs/`.
 Dokumen lain di `docs/` dibaca sesuai tugas; petanya ada di [`README.md`](README.md). Dokumen berstatus `N/A` diabaikan.
 
 ## Saat bekerja
-* Perubahan arsitektur, skema database, atau kontrak antarmuka: perbarui dokumen di `docs/` dulu, baru kode.
-* Jika isi `docs/` bertentangan dengan kode atau permintaan, berhenti dan tanyakan; jangan memilih sendiri.
+* Jika permintaan atau kode bertentangan dengan isi `docs/`, berhenti dan tanyakan kepada pengguna mana yang benar; jangan memilih sendiri.
+* Jika jawabannya mengubah spesifikasi (arsitektur, model data, kontrak antarmuka, atau kebutuhan): perbarui dokumen di `docs/` dulu, minta persetujuan, baru ubah kodenya.
 
 ## Sebelum menutup sesi
 * Perbarui `memory/project-vault/active-context.md`: apa yang selesai, keputusan baru, langkah berikutnya.

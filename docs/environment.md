@@ -2,7 +2,7 @@
 
 > **Fungsi Dokumen:** Panduan konfigurasi lingkungan kerja (`local`, `staging`, `production`), manajemen rahasia (*secrets*), dan alur *deployment*.
 >
-> **Status:** `TEMPLATE` *(pilihan: `TEMPLATE` · `DRAFT` · `FINAL` · `N/A`; arti dan prosedurnya di [`setup.md`](setup.md))*
+> **Status:** `TEMPLATE` *(arti status: [`setup.md`](setup.md))*
 
 ---
 
@@ -15,9 +15,9 @@
 *Daftarkan setiap variabel yang dibaca sistem, dikelompokkan per kebutuhan, lalu salin menjadi file `.env.example` di root. Nilai rahasia dikosongkan. Jangan pernah commit file `.env` asli ke Git. Untuk sistem tanpa konfigurasi lingkungan, isi `Tidak berlaku — alasan`.*
 
 ```env
-# Aplikasi
+# Aplikasi (contoh; ganti dengan variabel yang benar-benar dibaca sistem)
 APP_ENV=development
-APP_SECRET_KEY=change-me-in-production
+APP_SECRET_KEY=
 
 # [Kelompok lain sesuai sistem. Contoh: penyimpanan data, cache, layanan pihak ketiga]
 # CONTOH_URL_LAYANAN=

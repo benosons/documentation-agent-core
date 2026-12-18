@@ -2,7 +2,7 @@
 
 > **Fungsi Dokumen:** Mengatur cara penyimpanan memori, catatan pengembangan, dan konteks kode agar tetap ringan, terstruktur, dan efisien saat bekerja lintas sesi (baik manual maupun dengan AI Assistant).
 >
-> **Status:** `FINAL` *(pilihan: `TEMPLATE` · `DRAFT` · `FINAL` · `N/A`; arti dan prosedurnya di [`setup.md`](setup.md))*
+> **Status:** `FINAL` *(arti status: [`setup.md`](setup.md))*
 
 ---
 
@@ -39,4 +39,4 @@
 2. **Eksekusi:** Kerjakan 1 tugas kecil secara terfokus sesuai `docs/rules.md`.
 3. **Tutup Sesi (2 Menit):** Perbarui `active-context.md` (apa yang selesai, keputusan baru, dan langkah berikutnya).
 
-**Ke mana keputusan dicatat:** keputusan harian masuk ke `active-context.md`. Jika keputusan itu mengubah arsitektur dan berlaku permanen, pindahkan ke tabel ADR di `docs/architecture.md`; `active-context.md` cukup menyimpan yang masih baru.
+**Ke mana keputusan dicatat:** keputusan harian masuk ke `active-context.md`. Jika keputusan itu mengubah arsitektur dan berlaku permanen, pindahkan ke tabel ADR di `docs/architecture.md` (dokumen itu wajib ada di setiap proyek); `active-context.md` cukup menyimpan yang masih baru.

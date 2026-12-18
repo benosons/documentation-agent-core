@@ -2,7 +2,7 @@
 
 > **Fungsi Dokumen:** Mendokumentasikan mengapa proyek ini layak dikerjakan dari sisi nilai dan biaya: siapa yang membiayai, apa imbal baliknya, bagaimana proyek bertahan setelah rilis, dan (jika komersial) bagaimana menghasilkan pendapatan.
 >
-> **Status:** `TEMPLATE` *(pilihan: `TEMPLATE` · `DRAFT` · `FINAL` · `N/A`; arti dan prosedurnya di [`setup.md`](setup.md))*
+> **Status:** `TEMPLATE` *(arti status: [`setup.md`](setup.md))*
 
 ---
 

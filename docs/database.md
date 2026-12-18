@@ -2,7 +2,7 @@
 
 > **Fungsi Dokumen:** Mendefinisikan model data (apa yang disimpan dan bagaimana bentuknya), cara data berubah dari waktu ke waktu, serta kontrak antarmuka antar komponen sistem.
 >
-> **Status:** `TEMPLATE` *(pilihan: `TEMPLATE` · `DRAFT` · `FINAL` · `N/A`; arti dan prosedurnya di [`setup.md`](setup.md))*
+> **Status:** `TEMPLATE` *(arti status: [`setup.md`](setup.md))*
 
 ---
 

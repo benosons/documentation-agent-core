@@ -2,7 +2,7 @@
 
 > **Fungsi Dokumen:** Menjelaskan **"Apa"** dan **"Mengapa"** produk ini dibangun dari sudut pandang bisnis dan pengguna. Hindari detail implementasi teknis di sini.
 >
-> **Status:** `TEMPLATE` *(pilihan: `TEMPLATE` · `DRAFT` · `FINAL` · `N/A`; arti dan prosedurnya di [`setup.md`](setup.md))*
+> **Status:** `TEMPLATE` *(arti status: [`setup.md`](setup.md))*
 
 ---
 

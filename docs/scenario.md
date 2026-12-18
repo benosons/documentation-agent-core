@@ -2,7 +2,7 @@
 
 > **Fungsi Dokumen:** Menyimpan daftar skenario penggunaan nyata (*happy path*, *edge cases*), skenario pengujian perilaku (*Given-When-Then*), atau bank data/konten terstruktur yang terpisah dari kode program.
 >
-> **Status:** `TEMPLATE` *(pilihan: `TEMPLATE` · `DRAFT` · `FINAL` · `N/A`; arti dan prosedurnya di [`setup.md`](setup.md))*
+> **Status:** `TEMPLATE` *(arti status: [`setup.md`](setup.md))*
 
 ---
 

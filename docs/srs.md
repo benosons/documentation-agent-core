@@ -2,7 +2,7 @@
 
 > **Fungsi Dokumen:** Menerjemahkan kebutuhan bisnis dari `prd.md` menjadi spesifikasi sistem yang rinci, terukur, dan dapat diuji (Fungsional & Non-Fungsional).
 >
-> **Status:** `TEMPLATE` *(pilihan: `TEMPLATE` · `DRAFT` · `FINAL` · `N/A`; arti dan prosedurnya di [`setup.md`](setup.md))*
+> **Status:** `TEMPLATE` *(arti status: [`setup.md`](setup.md))*
 
 ---
 
@@ -12,7 +12,7 @@
 * **Bahasa & Lokalisasi:** `[Contoh: Bahasa Indonesia (default), Inggris (opsional)]`
 
 ## 2. Kebutuhan Fungsional (Functional Requirements)
-*Gunakan kode ID unik (`FR-01`, `FR-02`, dst.) agar mudah dirujuk saat testing. Kolom **Fitur PRD** merujuk ID fitur di `prd.md`; kebutuhan tanpa fitur asal patut dipertanyakan.*
+*Gunakan kode ID unik (`FR-01`, `FR-02`, dst.) agar mudah dirujuk saat testing. Kolom **Fitur PRD** merujuk ID fitur di `prd.md`; kebutuhan tanpa fitur asal patut dipertanyakan. Skala prioritas: `Must Have` (tanpa ini fase tidak lulus), `Should Have` (penting, boleh menyusul), `Could Have` (jika ada waktu).*
 
 | ID | Fitur PRD | Modul | Spesifikasi Kebutuhan | Prioritas |
 | :--- | :--- | :--- | :--- | :--- |

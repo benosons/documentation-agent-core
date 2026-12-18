@@ -2,7 +2,7 @@
 
 > **Fungsi Dokumen:** Menjadi peta jalan eksekusi bertahap lengkap dengan **Phase-Gate Rules** (syarat lulus pindah fase) untuk mencegah *scope creep*.
 >
-> **Status:** `TEMPLATE` *(pilihan: `TEMPLATE` · `DRAFT` · `FINAL` · `N/A`; arti dan prosedurnya di [`setup.md`](setup.md))*
+> **Status:** `TEMPLATE` *(arti status: [`setup.md`](setup.md))*
 
 ---
 
@@ -43,3 +43,9 @@
   - [ ] `[Butir pekerjaan + ID terkait]`
 * **Kriteria Selesai (Exit Criteria):**
   * `[Kriteria terukur]`
+
+## 3. Aturan Pindah Fase
+1. Agent mengusulkan pindah fase dengan menunjukkan bukti tiap butir *exit criteria*; pemilik proyek yang memutuskan.
+2. Setelah disetujui: ubah status fase lama menjadi `Done` dan fase berikutnya menjadi `In Progress` di tabel bagian 1.
+3. Dokumen ini adalah acuan fase aktif. Perbarui `README.md` dan `memory/project-vault/active-context.md` agar sama dengannya.
+4. Setelah fase terakhir `Done`, pekerjaan baru memerlukan fase baru di dokumen ini lebih dulu.

@@ -2,7 +2,7 @@
 
 > **Fungsi Dokumen:** Panduan implementasi teknis sehari-hari bagi *developer*, mencakup pilihan *tech stack*, struktur repositori, dan strategi pengujian.
 >
-> **Status:** `TEMPLATE` *(pilihan: `TEMPLATE` · `DRAFT` · `FINAL` · `N/A`; arti dan prosedurnya di [`setup.md`](setup.md))*
+> **Status:** `TEMPLATE` *(arti status: [`setup.md`](setup.md))*
 
 ---
 

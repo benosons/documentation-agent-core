@@ -13,12 +13,15 @@
 
 Repositori ini berawal dari starter kit dokumentasi untuk membangun aplikasi bersama agent AI. Seluruh isi `docs/` awalnya placeholder dan contoh; kode baru boleh ditulis setelah semuanya diisi dan disetujui.
 
-1. Salin kit ini sebagai folder proyek baru.
-2. Buka di AI coding assistant. Assistant membaca [`AGENTS.md`](AGENTS.md), mendapati dokumen masih berstatus `TEMPLATE`, lalu menjalankan [`docs/setup.md`](docs/setup.md).
-3. Pilih cara mengisi: **diwawancarai agent**, atau **mengisi sendiri** lalu diperiksa agent. Boleh dicampur per dokumen.
-4. Setelah semua dokumen berstatus `FINAL` atau `N/A`, agent mulai mengerjakan Fase 1 di `docs/plan.md`.
+1. Salin kit ini sebagai folder proyek baru (tanpa folder `.git` milik kit), lalu buat repositori sendiri bila memakai Git.
+2. Buka folder itu di AI coding assistant dan kirim pesan: **"Mulai setup proyek."** Assistant membaca [`AGENTS.md`](AGENTS.md), mendapati dokumen masih berstatus `TEMPLATE`, lalu menjalankan [`docs/setup.md`](docs/setup.md).
+   * `AGENTS.md` dibaca otomatis oleh banyak assistant; `CLAUDE.md` membuat Claude Code ikut membacanya. Jika assistant Anda tidak membaca keduanya, awali pesan dengan: "Baca AGENTS.md dan ikuti."
+3. Pilih cara mengisi, boleh dicampur per dokumen:
+   * **Diwawancarai agent:** jawab pertanyaannya; agent yang menulis dokumen.
+   * **Mengisi sendiri:** ganti placeholder di dokumen, ubah baris statusnya dari `TEMPLATE` menjadi `DRAFT`, lalu minta agent memeriksa.
+4. Setujui tiap dokumen agar statusnya menjadi `FINAL`. Setelah semua `FINAL` atau `N/A`, agent menutup setup (melengkapi README ini dan konteks aktif), lalu mulai mengerjakan Fase 1 di `docs/plan.md`.
 
-*Hapus bagian ini setelah setup selesai.*
+*Bagian ini dihapus saat penutupan setup.*
 
 ---
 
@@ -56,9 +59,9 @@ Fitur, kebutuhan, dan skenario saling merujuk lewat ID: `F-xx` (`prd.md`) → `F
    git clone [URL_REPO]
    cd [nama-folder-proyek]
    ```
-2. **Salin file environment:**
+2. **Siapkan konfigurasi lingkungan:**
    ```bash
-   cp .env.example .env
+   [Contoh: cp .env.example .env]
    ```
 3. **Jalankan layanan infrastruktur:**
    ```bash

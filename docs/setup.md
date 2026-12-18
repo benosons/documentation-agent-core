@@ -1,6 +1,8 @@
 # Setup: Mengisi Kit Ini untuk Proyek Baru
 
 > **Fungsi Dokumen:** Prosedur mengubah seluruh placeholder di `docs/` menjadi spesifikasi proyek nyata. Dijalankan sekali di awal proyek, oleh agent AI bersama pengguna. Selama prosedur ini belum selesai, kode aplikasi belum boleh ditulis.
+>
+> **"Pengguna" di dokumen ini** berarti orang yang bekerja bersama agent dan berhak menyetujui dokumen (pemilik proyek), bukan pengguna akhir produk yang dibangun.
 
 ---
 
@@ -14,18 +16,19 @@ Setiap file di `docs/` (kecuali file ini) punya baris `> **Status:**` di kepalan
 | `FINAL` | Disetujui pengguna. | Ya |
 | `N/A` | Tidak relevan untuk proyek ini. Tulis alasannya di baris yang sama: `N/A — alasan`. File tidak dihapus. | Diabaikan |
 
-Melihat semua status sekaligus: `grep -rn "^> \*\*Status:\*\*" docs/`
+Cara memeriksa: cari baris yang diawali `> **Status:**` di semua file `docs/`. Contoh di shell POSIX: `grep -rn "^> \*\*Status:\*\*" docs/`; di shell lain pakai pencarian teks yang setara. Baris status hanya memuat satu nilai status, jadi hasilnya bisa dibaca langsung.
 
 Setup selesai jika semua dokumen berstatus `FINAL` atau `N/A`.
 
-**Wajib `FINAL`, tidak boleh `N/A`:** `prd.md`, `srs.md`, `technical.md`, `plan.md`, `rules.md`.
+**Wajib `FINAL`, tidak boleh `N/A`:** `prd.md`, `srs.md`, `technical.md`, `architecture.md`, `plan.md`, `rules.md`.
 **Boleh `N/A`:** sisanya. Contoh: `design.md` untuk proses latar yang tidak dipakai manusia secara langsung, `business.md` untuk eksperimen pribadi. Jika hanya sebagian dokumen yang tidak relevan, isi bagian itu `Tidak berlaku — alasan` dan dokumennya tetap diisi.
+**Khusus `database.md`:** hanya boleh `N/A` jika sistem tidak menyimpan data *dan* tidak punya antarmuka yang dipanggil pihak lain. Kontrak persis sebuah antarmuka (endpoint, perintah dan argumen CLI, fungsi publik, kode error) selalu ditulis di `database.md` bagian 3; `design.md` hanya memuat alurnya dari sisi pemakai.
 
 ## 2. Aturan Membaca Placeholder
 * Teks dalam kurung siku, misalnya `[Nama Fitur]` atau `[Contoh: ...]`, adalah placeholder: ganti seluruhnya, termasuk kurungnya.
 * Nama teknologi, diagram, dan baris tabel bawaan kit adalah **contoh**. Ganti atau hapus sesuai bentuk sistem yang dibangun (web, mobile, desktop, CLI, library, layanan data, dan lain-lain).
 * Judul bagian dan struktur dokumen dipertahankan. Bagian yang tidak relevan diisi `Tidak berlaku — alasan`, bukan dihapus.
-* ID (`F-xx`, `FR-xx`, `NFR-xx`, `SC-xx`, `EC-xx`) harus saling merujuk sesuai `rules.md` bagian Keterlacakan.
+* ID (`F-xx`, `FR-xx`, `NFR-xx`, `SC-xx`, `EC-xx`) harus saling merujuk sesuai butir Keterlacakan di `rules.md` bagian 2.
 
 ## 3. Langkah Awal (Agent)
 1. Periksa status semua dokumen.
@@ -34,6 +37,7 @@ Setup selesai jika semua dokumen berstatus `FINAL` atau `N/A`.
    * **Jalur B — Isi manual:** pengguna yang menulis, agent yang memeriksa.
 3. Kedua jalur boleh dicampur per dokumen (misalnya pengguna menulis `prd.md` sendiri, sisanya diwawancarai).
 4. Setelah `prd.md` selesai, tentukan bersama pengguna apakah proyek ini butuh dokumen tambahan khusus domain (lihat bagian 9).
+5. Setup boleh berlangsung lebih dari satu sesi. Di akhir setiap sesi, catat posisi setup di `memory/project-vault/active-context.md`: dokumen terakhir yang dikerjakan, pertanyaan yang masih terbuka, dan jalur yang dipilih.
 
 ## 4. Urutan Pengisian
 Dokumen di bawah bergantung pada dokumen di atasnya, jadi kerjakan berurutan.
@@ -61,7 +65,7 @@ Untuk setiap dokumen, sesuai urutan di atas:
 1. **Tanya relevansi dulu** jika dokumen itu boleh `N/A`. Jika tidak relevan, tandai `N/A — alasan` dan lanjut.
 2. **Bertanya dari placeholder.** Placeholder di dokumen itu adalah daftar pertanyaannya. Jangan tanyakan hal yang sudah terjawab oleh dokumen sebelumnya atau oleh jawaban pengguna sebelumnya; turunkan sendiri dan minta konfirmasi.
 3. **Sedikit demi sedikit.** Paling banyak tiga pertanyaan per giliran, dengan bahasa pengguna, bukan istilah teknis yang belum mereka pakai.
-4. **Jika pengguna tidak tahu atau menyerahkan keputusan,** usulkan satu pilihan konkret beserta alasannya, dan catat sebagai usulan agent sampai disetujui.
+4. **Jika pengguna tidak tahu atau menyerahkan keputusan,** usulkan satu pilihan konkret beserta alasannya, dan tulis di dokumen dengan awalan `Usulan agent —` sampai disetujui; awalan itu dihapus saat pengguna menyetujui.
 5. **Tulis, lalu tandai `DRAFT`.** Tunjukkan ringkasan isi dokumen kepada pengguna.
 6. **Setelah pengguna menyetujui, tandai `FINAL`** dan lanjut ke dokumen berikutnya.
 
@@ -72,9 +76,9 @@ Pengguna mengisi dokumen sendiri dan mengubah statusnya menjadi `DRAFT`. Agent l
 
 1. **Placeholder tersisa.** Cari kurung siku yang belum diganti:
    `grep -rnE --exclude=setup.md '\[[^]x ][^]]*\]([^(]|$)' docs/`
-   Hasil di dalam blok diagram atau kode bisa jadi sintaks biasa, bukan placeholder; nilai sendiri.
+   Perintah ini contoh untuk shell POSIX. Tidak semua hasil adalah placeholder: kurung siku juga sah dipakai di diagram, kode, atau teks biasa (misalnya `perintah [opsi]`); nilai sendiri. Periksa juga `README.md` dan `memory/project-vault/active-context.md` pada penutupan setup.
 2. **Contoh bawaan kit yang tertinggal.** Teknologi, tabel, atau endpoint contoh yang tidak cocok dengan isi `technical.md`.
-3. **Keterlacakan.** Setiap `F-xx` punya minimal satu `FR-xx`; setiap `FR-xx` berprioritas tertinggi punya minimal satu skenario.
+3. **Keterlacakan.** Setiap `F-xx` punya minimal satu `FR-xx`; setiap `FR-xx` berprioritas `Must Have` punya minimal satu skenario.
 4. **Pertentangan antar-dokumen.** Misalnya stack di `technical.md` berbeda dengan `environment.md`, atau fitur di `plan.md` tidak ada di `prd.md`.
 
 Laporkan temuan sebagai daftar; jangan memperbaiki diam-diam. Setelah pengguna membereskan atau menyetujui perbaikan agent, tandai `FINAL`.
@@ -82,13 +86,17 @@ Laporkan temuan sebagai daftar; jangan memperbaiki diam-diam. Setelah pengguna m
 ## 7. Penutupan Setup
 Setelah semua dokumen `FINAL` atau `N/A`:
 
-1. Isi `README.md`: nama proyek, ringkasan, fase aktif, tech stack, dan langkah Quick Start yang sesuai `environment.md`.
-2. Isi `memory/project-vault/active-context.md` dengan fase aktif dan langkah pertama.
+1. Isi `README.md`: nama proyek, ringkasan, fase aktif, tech stack, dan langkah Quick Start yang sesuai `environment.md`. Hapus bagian "Memulai dari Kit Ini".
+2. Sesuaikan `.gitignore` dengan stack di `technical.md`. Jika proyek memakai Git dan repositorinya belum ada, tawarkan kepada pengguna untuk membuatnya.
 3. Ubah status Fase 1 di `plan.md` menjadi `In Progress`.
-4. Mulai pengerjaan sesuai `plan.md`, dengan aturan di `rules.md`.
+4. Isi `memory/project-vault/active-context.md` dengan fase aktif dan langkah pertama, menggantikan catatan posisi setup.
+5. Pastikan tidak ada placeholder tersisa di `README.md` dan `active-context.md`.
+6. Mulai pengerjaan sesuai `plan.md`, dengan aturan di `rules.md`.
 
 ## 8. Setelah Setup
 Dokumen `FINAL` tetap boleh berubah, dengan aturan *spec-first* di `rules.md`: ubah dokumennya dulu, minta persetujuan pengguna, baru ubah kodenya. Selama perubahan belum disetujui, status dokumen kembali ke `DRAFT`.
+
+Dokumen `DRAFT` setelah setup selesai **bukan** tanda untuk mengulang setup. Yang tertahan hanya kode yang bergantung pada perubahan itu; pekerjaan lain boleh berjalan.
 
 ## 9. Dokumen Tambahan Khusus Domain
 Dua belas dokumen bawaan mencakup kebutuhan umum perangkat lunak. Jika proyek punya aspek penting yang tidak punya tempat di sana, buat dokumen baru di `docs/`; jangan memaksakannya ke dokumen yang tidak cocok.

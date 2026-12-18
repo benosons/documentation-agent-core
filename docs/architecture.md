@@ -2,7 +2,7 @@
 
 > **Fungsi Dokumen:** Cetak biru tingkat tinggi (*high-level*) mengenai komponen sistem, komunikasi antar komponen, dan alur data *end-to-end*.
 >
-> **Status:** `TEMPLATE` *(pilihan: `TEMPLATE` · `DRAFT` · `FINAL` · `N/A`; arti dan prosedurnya di [`setup.md`](setup.md))*
+> **Status:** `TEMPLATE` *(arti status: [`setup.md`](setup.md))*
 
 ---
 
