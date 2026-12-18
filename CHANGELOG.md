@@ -6,10 +6,7 @@ Proyek yang sudah menyalin kit tidak ikut berubah saat kit diperbarui; catatan i
 
 ## Belum Dirilis
 
-### Ditambahkan
-* README khusus kit, terpisah dari kerangka README proyek (`README.template.md`).
-* Lisensi MIT, panduan kontribusi, serta template issue dan pull request.
-* Langkah penutupan setup untuk mengganti README kit dan menyingkirkan file milik kit.
+*Belum ada perubahan sejak versi terakhir.*
 
 ## 0.1.0 — 2026-12-18
 
@@ -23,3 +20,6 @@ Versi awal.
 * Titik masuk agent (`AGENTS.md`, `CLAUDE.md`) dan catatan konteks aktif lintas sesi.
 * Aturan "satu fakta, satu tempat" beserta pembagian topik antar dokumen.
 * Mekanisme menambah dokumen khusus domain.
+* README khusus kit, terpisah dari kerangka README proyek (`README.template.md`).
+* Lisensi MIT, panduan kontribusi, serta template issue dan pull request.
+* Langkah penutupan setup untuk mengganti README kit dan menyingkirkan file milik kit.
