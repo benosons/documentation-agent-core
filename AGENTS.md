@@ -14,7 +14,7 @@ Cari baris yang diawali `> **Status:**` di semua file `docs/` (contoh: `grep -rn
 2. [`docs/plan.md`](docs/plan.md) — fase aktif dan apa yang dilarang dikerjakan di fase ini.
 3. [`memory/project-vault/active-context.md`](memory/project-vault/active-context.md) — status terakhir & langkah berikutnya.
 
-Dokumen lain di `docs/` dibaca sesuai tugas; petanya ada di [`README.md`](README.md). Dokumen berstatus `N/A` diabaikan.
+Dokumen lain di `docs/` dibaca sesuai tugas; petanya ada di [`README.md`](README.md) (selama setup belum ditutup: `README.template.md`). Dokumen berstatus `N/A` diabaikan.
 
 ## Saat bekerja
 * Jika permintaan atau kode bertentangan dengan isi `docs/`, berhenti dan tanyakan kepada pengguna mana yang benar; jangan memilih sendiri.

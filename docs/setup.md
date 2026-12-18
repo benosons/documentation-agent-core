@@ -97,12 +97,13 @@ Laporkan temuan sebagai daftar; jangan memperbaiki diam-diam. Setelah pengguna m
 ## 7. Penutupan Setup
 Setelah semua dokumen `FINAL` atau `N/A`:
 
-1. Isi `README.md`: nama proyek, ringkasan, fase aktif, tech stack, dan langkah Quick Start yang sesuai `environment.md`. Hapus bagian "Memulai dari Kit Ini".
-2. Sesuaikan `.gitignore` dengan stack di `technical.md`. Jika proyek memakai Git dan repositorinya belum ada, tawarkan kepada pengguna untuk membuatnya.
-3. Ubah status Fase 1 di `plan.md` menjadi `In Progress`.
-4. Isi `memory/project-vault/active-context.md` dengan fase aktif dan langkah pertama, menggantikan catatan posisi setup.
-5. Pastikan tidak ada placeholder tersisa di `README.md` dan `active-context.md`.
-6. Mulai pengerjaan sesuai `plan.md`, dengan aturan di `rules.md`.
+1. Ganti `README.md` milik kit dengan README proyek: timpa `README.md` dengan isi `README.template.md`, hapus `README.template.md`, lalu isi nama proyek, ringkasan, fase aktif, tech stack, dan langkah Quick Start yang sesuai `environment.md`.
+2. Singkirkan file milik kit yang bukan bagian proyek: `LICENSE`, `CONTRIBUTING.md`, `CHANGELOG.md`, dan folder `.github/`. Hapus, atau ganti dengan milik proyek jika proyek membutuhkannya (tanyakan lisensi proyek kepada pengguna; jangan mewarisi lisensi kit tanpa keputusan mereka).
+3. Sesuaikan `.gitignore` dengan stack di `technical.md`. Jika proyek memakai Git dan repositorinya belum ada, tawarkan kepada pengguna untuk membuatnya.
+4. Ubah status Fase 1 di `plan.md` menjadi `In Progress`.
+5. Isi `memory/project-vault/active-context.md` dengan fase aktif dan langkah pertama, menggantikan catatan posisi setup.
+6. Pastikan tidak ada placeholder tersisa di `README.md` dan `active-context.md`.
+7. Mulai pengerjaan sesuai `plan.md`, dengan aturan di `rules.md`.
 
 ## 8. Setelah Setup
 Dokumen `FINAL` tetap boleh berubah, dengan aturan *spec-first* di `rules.md`: ubah dokumennya dulu, minta persetujuan pengguna, baru ubah kodenya. Selama perubahan belum disetujui, status dokumen kembali ke `DRAFT`.
@@ -123,5 +124,5 @@ Aturan dokumen tambahan:
 
 1. Kepala dokumen mengikuti format bawaan: judul, baris `> **Fungsi Dokumen:**`, lalu baris `> **Status:**`, agar ikut terperiksa oleh perintah status.
 2. Isinya terukur dan bisa diuji, dengan ID sendiri bila perlu dirujuk (contoh: `DR-01` untuk kebutuhan data).
-3. Tambahkan barisnya ke peta navigasi di `README.md` dan ke urutan pengisian di bagian 4.
+3. Tambahkan barisnya ke peta navigasi README proyek (`README.template.md` selama setup belum ditutup) dan ke urutan pengisian di bagian 4.
 4. Dokumen tambahan tunduk pada aturan yang sama: harus `FINAL` sebelum kode yang bergantung padanya ditulis.

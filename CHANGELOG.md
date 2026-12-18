@@ -1,0 +1,25 @@
+# Catatan Perubahan
+
+Perubahan penting pada kit dicatat di sini. Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), dan penomoran versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
+
+Proyek yang sudah menyalin kit tidak ikut berubah saat kit diperbarui; catatan ini membantu memutuskan perubahan mana yang layak dibawa ke proyek tersebut.
+
+## Belum Dirilis
+
+### Ditambahkan
+* README khusus kit, terpisah dari kerangka README proyek (`README.template.md`).
+* Lisensi MIT, panduan kontribusi, serta template issue dan pull request.
+* Langkah penutupan setup untuk mengganti README kit dan menyingkirkan file milik kit.
+
+## 0.1.0 — 2026-12-18
+
+Versi awal.
+
+### Ditambahkan
+* Dua belas kerangka spesifikasi netral di `docs/` dan satu dokumen strategi memori.
+* Prosedur setup (`docs/setup.md`) dengan dua jalur pengisian: wawancara oleh agent atau isi manual yang diperiksa agent.
+* Status dokumen (`TEMPLATE`, `DRAFT`, `FINAL`, `N/A`) yang diperiksa agent di awal setiap sesi.
+* Rantai keterlacakan fitur → kebutuhan → skenario (`F-xx` → `FR-xx` → `SC-xx`).
+* Titik masuk agent (`AGENTS.md`, `CLAUDE.md`) dan catatan konteks aktif lintas sesi.
+* Aturan "satu fakta, satu tempat" beserta pembagian topik antar dokumen.
+* Mekanisme menambah dokumen khusus domain.
