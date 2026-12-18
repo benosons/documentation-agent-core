@@ -1,13 +1,13 @@
 # Interface & Interaction Design
 
-> **Fungsi Dokumen:** Panduan pengalaman pemakai: jenis antarmuka, alur interaksi langkah demi langkah, dan perilaku sistem saat merespons, sebelum masuk ke implementasi. Berlaku untuk antarmuka apa pun yang dipakai manusia, baik layar, perintah, maupun API yang dipakai developer.
+> **Fungsi Dokumen:** Panduan pengalaman pemakai: jenis antarmuka, alur interaksi langkah demi langkah, dan perilaku sistem saat merespons, sebelum masuk ke implementasi. Berlaku untuk antarmuka apa pun yang dipakai manusia, baik layar, perintah, maupun API yang dipakai developer. Dokumen ini memuat pengalaman dari sisi pemakai; kontrak persisnya (nama operasi, argumen, format hasil, kode error) ada di `database.md` bagian 3.
 >
 > **Status:** `TEMPLATE` *(arti status: [`setup.md`](setup.md))*
 
 ---
 
-## 1. Jenis Antarmuka & Prinsip Desain
-* **Jenis Antarmuka:** `[Contoh: layar web / mobile / desktop, perintah CLI, API untuk developer, suara, panel perangkat fisik]`
+## 1. Bentuk Interaksi & Prinsip Desain
+* **Bentuk Interaksi:** `[Bagaimana pemakai berinteraksi pada platform target di srs.md bagian 1. Contoh: layar sentuh, layar dengan mouse/keyboard, perintah teks, pemanggilan dari kode, suara]`
 * **Karakter / Tone:** `[Contoh: bersih dan ringkas, ramah, formal, playful]`
 * **Identitas Visual:** *(isi `Tidak berlaku — alasan` untuk antarmuka non-visual)*
   * Warna Utama & Kegunaannya: `[Contoh: primary, aksen, latar, status sukses/peringatan/error]`
@@ -26,7 +26,7 @@
 ## 3. Spesifikasi Interaksi
 * **Konteks Pemakaian & Perbedaannya:** `[Di mana dan dengan apa sistem dipakai, serta apa yang berbeda di tiap konteks. Contoh: desktop dengan mouse/keyboard vs ponsel dengan sentuhan; terminal interaktif vs dipanggil dari skrip]`
 * **Umpan Balik Sistem:** `[Bagaimana pemakai tahu sistem sedang bekerja, berhasil, atau menunggu. Contoh: indikator proses, pesan konfirmasi, keadaan kosong]`
-* **Aksesibilitas & Kemudahan Pakai:** `[Contoh: kontras warna, ukuran area sentuh, navigasi keyboard, teks bantuan, keluaran yang bisa dibaca mesin]`
+* **Cara Memenuhi Target Kemudahan Pakai:** `[Rancangan yang dipakai untuk memenuhi NFR terkait di srs.md bagian 3. Contoh: kontras warna, ukuran area sentuh, navigasi keyboard, teks bantuan, keluaran yang bisa dibaca mesin]`
 
 ## 4. Penanganan Error di Antarmuka
 * **Prinsip Pesan Error:** `[Contoh: jelas, sopan, tanpa kode teknis mentah, menyebut apa yang bisa dilakukan pemakai]`

@@ -20,23 +20,23 @@
 | **Persona 2 (Sekunder)** | `[Contoh: Admin / Operator / Mitra]` | `[Masalah yang dihadapi]` | `[Apa yang ingin dicapai]` |
 
 ## 3. Ruang Lingkup Fitur (Scope)
-### A. Fitur Wajib (MVP — Fase 1)
-*Beri ID unik (`F-01`, `F-02`, dst.); ID ini dirujuk oleh kebutuhan di `srs.md`.*
+### A. Daftar Fitur
+*Semua fitur yang akan dibangun, tanpa pembagian waktu. Beri ID unik (`F-01`, `F-02`, dst.); ID ini dirujuk oleh kebutuhan di `srs.md`. Fitur mana dikerjakan di fase mana ditetapkan di `plan.md`, bukan di sini.*
 
 * **`F-01` [Nama Fitur 1]:** `[Deskripsi singkat nilai bisnis dan perilaku utamanya]`
 * **`F-02` [Nama Fitur 2]:** `[Deskripsi singkat nilai bisnis dan perilaku utamanya]`
 * **`F-03` [Nama Fitur 3]:** `[Deskripsi singkat nilai bisnis dan perilaku utamanya]`
 
-### B. Di Luar Ruang Lingkup MVP (Out of Scope / Fase Lanjutan)
-* `[Fitur yang sengaja ditunda agar MVP cepat rilis]`
-* `[Fitur ekspansi fase berikutnya]`
+### B. Di Luar Ruang Lingkup Proyek
+* `[Hal yang sengaja tidak dibangun sama sekali, beserta alasannya]`
+* `[Hal yang sering dikira termasuk, padahal tidak]`
 
 ## 4. User Stories Utama
 * (`F-01`) Sebagai `[Persona]`, saya ingin `[melakukan aksi]`, agar saya bisa `[mendapatkan manfaat]`.
 * (`F-02`) Sebagai `[Persona]`, saya ingin `[melakukan aksi]`, agar saya bisa `[mendapatkan manfaat]`.
 
 ## 5. Metrik Keberhasilan (KPI / Success Metrics)
-| Metrik | Target MVP | Cara Pengukuran |
+| Metrik | Target | Cara Pengukuran |
 | :--- | :--- | :--- |
 | `[Contoh: Completion Rate / Activation Rate]` | `[Misal: >= 75%]` | `[Event analytics / Query DB]` |
 | `[Contoh: Retention 30 Hari]` | `[Misal: >= 30%]` | `[Cohort tracking]` |

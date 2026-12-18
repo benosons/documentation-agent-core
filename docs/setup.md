@@ -27,6 +27,17 @@ Setup selesai jika semua dokumen berstatus `FINAL` atau `N/A`.
 ## 2. Aturan Membaca Placeholder
 * Teks dalam kurung siku, misalnya `[Nama Fitur]` atau `[Contoh: ...]`, adalah placeholder: ganti seluruhnya, termasuk kurungnya.
 * Nama teknologi, diagram, dan baris tabel bawaan kit adalah **contoh**. Ganti atau hapus sesuai bentuk sistem yang dibangun (web, mobile, desktop, CLI, library, layanan data, dan lain-lain).
+* **Satu fakta, satu tempat.** Jika suatu hal sudah ditulis di dokumen pemiliknya, dokumen lain cukup merujuk nama file dan ID-nya, tidak menyalin isinya. Topik yang muncul di beberapa dokumen dibagi menurut sudut pandang:
+
+  | Topik | Dokumen dan sudut pandangnya |
+  | :--- | :--- |
+  | Alur pemakaian | `prd.md` mengapa pemakai membutuhkannya (user story) · `design.md` apa yang dialami pemakai langkah demi langkah · `architecture.md` komponen apa yang bekerja · `scenario.md` cara mengujinya |
+  | Perilaku saat gagal | `srs.md` target terukurnya (NFR) · `design.md` apa yang dilihat pemakai · `architecture.md` apa yang dilakukan komponen · `scenario.md` kasus ujinya (EC) |
+  | Siapa pemakainya | `prd.md` persona dan kebutuhannya · `security.md` peran dan hak aksesnya, dengan nama yang sama |
+  | Layanan pihak ketiga | `srs.md` layanan apa yang dibutuhkan · `architecture.md` batas integrasinya · `business.md` biayanya · `environment.md` variabel konfigurasinya |
+  | Teknologi | `technical.md` pilihan dan versinya · `environment.md` cara memasang dan menjalankannya · `rules.md` batas yang tidak boleh dilanggar |
+  | Fitur dan waktu | `prd.md` daftar fitur · `plan.md` pembagian ke fase |
+  | Keberhasilan | `business.md` nilai bagi penyandang dana · `prd.md` metrik produk (KPI) · `plan.md` syarat lulus fase |
 * Judul bagian dan struktur dokumen dipertahankan. Bagian yang tidak relevan diisi `Tidak berlaku — alasan`, bukan dihapus.
 * ID (`F-xx`, `FR-xx`, `NFR-xx`, `SC-xx`, `EC-xx`) harus saling merujuk sesuai butir Keterlacakan di `rules.md` bagian 2.
 

@@ -35,7 +35,7 @@
 * **Aturan Git:** Folder indeks buatan alat (contoh: `.codegraph/`) masuk `.gitignore` karena bisa dibangun ulang dan membebani ukuran repositori.
 
 ## 4. Ritual Kerja Harian (Workflow Efisien)
-1. **Mulai Sesi:** Baca `active-context.md` + cek fase di `docs/plan.md` + petakan file target lewat konteks kode (Lapisan 3).
+1. **Mulai Sesi:** Baca `docs/rules.md` + `active-context.md` + cek fase di `docs/plan.md` + petakan file target lewat konteks kode (Lapisan 3).
 2. **Eksekusi:** Kerjakan 1 tugas kecil secara terfokus sesuai `docs/rules.md`.
 3. **Tutup Sesi (2 Menit):** Perbarui `active-context.md` (apa yang selesai, keputusan baru, dan langkah berikutnya).
 

@@ -26,8 +26,9 @@
 * **Perlindungan Data Saat Dikirim & Disimpan:** `[Contoh: TLS untuk seluruh trafik jaringan, hashing password dengan algoritma khusus password, enkripsi file/disk lokal]`
 * **Validasi Input & Pembatasan Pemakaian:** `[Contoh: validasi skema di setiap titik masuk, rate limiting, pembatasan asal permintaan, batas ukuran file]`
 * **Ancaman Utama & Mitigasinya:** `[Pakai daftar acuan yang sesuai jenis sistem. Contoh: OWASP Top 10 untuk web, OWASP API/Mobile Top 10, injeksi perintah untuk CLI, akses fisik untuk perangkat]`
-* **Dependencies & Rantai Pasok:** `[Contoh: versi terkunci lewat lockfile, pemeriksaan kerentanan berkala, hanya sumber paket resmi]`
+* **Dependencies & Rantai Pasok:** `[Contoh: pemeriksaan kerentanan berkala, hanya sumber paket resmi]` *(penguncian versi diatur di `rules.md` bagian 1)*
 
 ## 4. Manajemen Insiden & Audit
-* **Audit Log:** `[Catat aksi sensitif. Contoh: login gagal berulang, perubahan peran, transaksi, ekspor data]`
+* **Audit Log:** `[Aksi sensitif yang wajib dicatat. Contoh: login gagal berulang, perubahan peran, transaksi, ekspor data]`
+* **Yang Dilarang Dicatat:** `[Contoh: kredensial, token, data pribadi yang tidak diperlukan]`
 * **Prosedur Kebocoran Rahasia:** `[Contoh: rotasi segera kunci/secret terkait dan evaluasi log akses]`

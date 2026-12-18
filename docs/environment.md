@@ -7,12 +7,14 @@
 ---
 
 ## 1. Prasyarat Sistem Lokal
-* **Layanan Pendukung Lokal:** `[Cara menjalankan layanan yang dibutuhkan saat pengembangan. Contoh: Docker Compose, emulator, atau "Tidak ada"]`
-* **Bahasa & Runtime:** `[Contoh: Python 3.12+, Node.js 20 LTS, Go 1.22+]`
-* **Package Manager:** `[Contoh: uv/pip di dalam .venv, pnpm untuk Node.js]`
+*Teknologi dan versinya ditetapkan di `technical.md` bagian 1. Di sini hanya ditulis cara menyiapkannya di mesin pengembang, dalam batas isolasi di `rules.md` bagian 1.*
+
+* **Yang Harus Terpasang:** `[Alat yang dipasang sekali di mesin dan cara memeriksa versinya. Contoh: runtime bahasa, package manager, container runtime]`
+* **Pemasangan Dependencies Proyek:** `[Perintah pemasangan yang terisolasi di folder proyek. Contoh: lingkungan virtual lokal, folder dependencies lokal]`
+* **Layanan Pendukung Lokal:** `[Cara menjalankan layanan yang dibutuhkan saat pengembangan. Contoh: berkas compose, emulator, atau "Tidak ada"]`
 
 ## 2. Variabel Environment (`.env.example`)
-*Daftarkan setiap variabel yang dibaca sistem, dikelompokkan per kebutuhan, lalu salin menjadi file `.env.example` di root. Nilai rahasia dikosongkan. Jangan pernah commit file `.env` asli ke Git. Untuk sistem tanpa konfigurasi lingkungan, isi `Tidak berlaku — alasan`.*
+*Daftarkan setiap variabel yang dibaca sistem, dikelompokkan per kebutuhan, lalu salin menjadi file `.env.example` di root. Nilai rahasia dikosongkan (larangan menyimpan rahasia di repositori ada di `rules.md` bagian 3). Untuk sistem tanpa konfigurasi lingkungan, isi `Tidak berlaku — alasan`.*
 
 ```env
 # Aplikasi (contoh; ganti dengan variabel yang benar-benar dibaca sistem)

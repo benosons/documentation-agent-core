@@ -35,7 +35,7 @@ project-root/
 ## 3. Standar Kode & Pola Desain
 * **Naming Convention:** `[Contoh: snake_case untuk Python/SQL, camelCase untuk JS/TS, PascalCase untuk komponen]`
 * **Linter & Formatter:** `[Contoh: Ruff untuk Python, ESLint/Prettier untuk JS/TS, gofmt untuk Go]`
-* **Error Handling & Logging:** `[Contoh: log terstruktur, pesan error yang bisa ditindaklanjuti, jangan log kredensial/data pribadi]`
+* **Error Handling & Logging:** `[Cara kode menangani dan mencatat kegagalan. Contoh: pola penanganan error, format dan tingkatan log]` *(apa yang wajib dan dilarang dicatat ada di `security.md` bagian 4)*
 
 ## 4. Strategi Pengujian (Testing)
 * **Unit Test:** `[Target cakupan untuk logika inti & kalkulasi]`
