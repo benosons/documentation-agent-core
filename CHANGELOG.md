@@ -1,38 +1,40 @@
-# Catatan Perubahan
+# Changelog
 
-Perubahan penting pada kit dicatat di sini. Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), dan penomoran versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
+Notable changes to the kit are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and version numbers follow [Semantic Versioning](https://semver.org/).
 
-Proyek yang sudah menyalin kit tidak ikut berubah saat kit diperbarui; catatan ini membantu memutuskan perubahan mana yang layak dibawa ke proyek tersebut.
+Projects that already copied the kit do not change when the kit is updated; this log helps decide which changes are worth bringing into those projects.
 
-## Belum Dirilis
+## Unreleased
 
-*Belum ada perubahan sejak versi terakhir.*
+### Changed
+* The kit is now written in English, including the header marker (`Purpose`), the example label (`Example:`), and the literal markers (`Not applicable — reason`, `Agent proposal —`, `Undecided —`).
+* Issue templates renamed to "Usage report" and "Change proposal", with labels `usage-report` and `proposal`.
 
 ## 0.2.0 — 2026-12-23
 
-### Diubah
-* Dokumen di `docs/` diringkas dari tiga belas menjadi tujuh: `prd.md` kini memuat kebutuhan (`FR`/`NFR`), skenario uji (`SC`/`EC`), dan batasan proyek; `architecture.md` memuat tech stack, standar kode, pengujian, lingkungan, dan rilis; `rules.md` memuat keamanan dan privasi.
-* Dokumen wajib `FINAL` menjadi `prd.md`, `architecture.md`, `rules.md`, `plan.md`; `design.md` dan `database.md` boleh `N/A`.
-* `plan.md` memakai satu blok rincian yang diulang per fase.
+### Changed
+* The documents in `docs/` were condensed from thirteen to seven: `prd.md` now holds requirements (`FR`/`NFR`), test scenarios (`SC`/`EC`), and project constraints; `architecture.md` holds the tech stack, code standards, testing, environments, and release; `rules.md` holds security and privacy.
+* The documents that must be `FINAL` are now `prd.md`, `architecture.md`, `rules.md`, `plan.md`; `design.md` and `database.md` may be `N/A`.
+* `plan.md` uses one detail block repeated per phase.
 
-### Dihapus
-* `business.md`, `srs.md`, `scenario.md`, `technical.md`, `environment.md`, `security.md`, dan `memory.md` (isinya yang masih dipakai dilebur ke dokumen di atas; ritual sesi ada di `AGENTS.md`).
-* Matriks harga, strategi adopsi dan retensi, user stories, bank konten, dan folder `memory/project-vault/sessions/` serta `archive/`.
+### Removed
+* `business.md`, `srs.md`, `scenario.md`, `technical.md`, `environment.md`, `security.md`, and `memory.md` (the content still in use was merged into the documents above; the session routine is in `AGENTS.md`).
+* The pricing matrix, adoption and retention strategy, user stories, content bank, and the `memory/project-vault/sessions/` and `archive/` folders.
 
-**Bagi proyek yang sudah memakai 0.1.0:** tidak perlu pindah; perubahan ini hanya memengaruhi salinan kit yang baru.
+**For projects already using 0.1.0:** no migration is needed; this change only affects new copies of the kit.
 
 ## 0.1.0 — 2026-12-18
 
-Versi awal.
+Initial version.
 
-### Ditambahkan
-* Dua belas kerangka spesifikasi netral di `docs/` dan satu dokumen strategi memori.
-* Prosedur setup (`docs/setup.md`) dengan dua jalur pengisian: wawancara oleh agent atau isi manual yang diperiksa agent.
-* Status dokumen (`TEMPLATE`, `DRAFT`, `FINAL`, `N/A`) yang diperiksa agent di awal setiap sesi.
-* Rantai keterlacakan fitur → kebutuhan → skenario (`F-xx` → `FR-xx` → `SC-xx`).
-* Titik masuk agent (`AGENTS.md`, `CLAUDE.md`) dan catatan konteks aktif lintas sesi.
-* Aturan "satu fakta, satu tempat" beserta pembagian topik antar dokumen.
-* Mekanisme menambah dokumen khusus domain.
-* README khusus kit, terpisah dari kerangka README proyek (`README.template.md`).
-* Lisensi MIT, panduan kontribusi, serta template issue dan pull request.
-* Langkah penutupan setup untuk mengganti README kit dan menyingkirkan file milik kit.
+### Added
+* Twelve neutral specification skeletons in `docs/` and one memory strategy document.
+* A setup procedure (`docs/setup.md`) with two filling paths: interview by the agent, or manual fill reviewed by the agent.
+* Document status (`TEMPLATE`, `DRAFT`, `FINAL`, `N/A`) checked by the agent at the start of every session.
+* The feature → requirement → scenario traceability chain (`F-xx` → `FR-xx` → `SC-xx`).
+* The agent entry point (`AGENTS.md`, `CLAUDE.md`) and active-context notes across sessions.
+* The "one fact, one place" rule with the division of topics between documents.
+* A mechanism for adding domain-specific documents.
+* A kit-specific README, separate from the project README skeleton (`README.template.md`).
+* The MIT license, contributing guide, and issue and pull request templates.
+* Setup closing steps that replace the kit README and remove the kit's own files.

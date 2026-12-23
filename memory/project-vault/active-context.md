@@ -1,21 +1,21 @@
-# Active Context — [Nama Proyek]
+# Active Context — [Project Name]
 
-> **Panduan:** Perbarui file ini setiap akhir sesi kerja (maksimal 1 halaman) agar Anda dan AI Assistant selalu memiliki konteks terbaru tanpa membaca ulang seluruh repositori.
+> **Guide:** Update this file at the end of every work session (one page at most) so you and the AI assistant always have the latest context without rereading the whole repository.
 
-* **Tanggal Update Terakhir:** `[YYYY-MM-DD]`
-* **Fase Aktif:** `[Fase 1: Nama Fase]`
-* **Branch Git Aktif:** `[Contoh: feat/nama-fitur, atau "-" jika tidak memakai branch]`
+* **Last Updated:** `[YYYY-MM-DD]`
+* **Active Phase:** `[Phase 1: Phase Name]`
+* **Active Git Branch:** `[Example: feat/feature-name, or "-" if branches are not used]`
 
-## Sedang Dikerjakan Sekarang
-- [ ] `[Tugas spesifik yang sedang dikerjakan hari ini]`
-- [ ] `[Tugas berikutnya]`
+## In Progress Now
+- [ ] `[The specific task being worked on today]`
+- [ ] `[The next task]`
 
-## Keputusan Terbaru (Recent Decisions)
-* `[YYYY-MM-DD]` — **[Topik Keputusan]:** `[Ringkasan keputusan dan alasannya]`
+## Recent Decisions
+* `[YYYY-MM-DD]` — **[Decision Topic]:** `[Summary of the decision and its reason]`
 
-## Hambatan / Blocker Saat Ini
-* `[Tuliskan error, ketergantungan, atau hal yang masih menunggu konfirmasi, atau tulis "Tidak ada"]`
+## Current Blockers
+* `[Errors, dependencies, or things still awaiting confirmation, or write "None"]`
 
-## Langkah Selanjutnya (Next Steps)
-1. `[Langkah konkret pertama pada sesi berikutnya]`
-2. `[Langkah konkret kedua]`
+## Next Steps
+1. `[The first concrete step for the next session]`
+2. `[The second concrete step]`

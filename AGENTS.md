@@ -1,24 +1,24 @@
-# Instruksi untuk AI Coding Assistant
+# Instructions for AI Coding Assistants
 
-File ini dibaca otomatis oleh AI assistant di awal sesi. Isinya hanya penunjuk; aturan lengkap ada di `docs/`.
+This file is read automatically by AI assistants at the start of a session. It only points the way; the full rules are in `docs/`.
 
-## Langkah pertama di setiap sesi: periksa status dokumen
-Cari baris yang diawali `> **Status:**` di semua file `docs/` (contoh: `grep -rn "^> \*\*Status:\*\*" docs/`).
+## First step in every session: check document status
+Find the lines that start with `> **Status:**` in every file in `docs/` (example: `grep -rn "^> \*\*Status:\*\*" docs/`).
 
-* **Masih ada `TEMPLATE`:** proyek belum selesai disiapkan. Jalankan prosedur di [`docs/setup.md`](docs/setup.md) dan jangan menulis kode aplikasi.
-* **Tidak ada `TEMPLATE`, tetapi ada `DRAFT`:** ada perubahan spesifikasi yang menunggu persetujuan pengguna. Selesaikan dokumen itu dulu (lihat `docs/setup.md` bagian 8); jangan menulis kode yang bergantung padanya.
-* **Semua `FINAL` atau `N/A`:** lanjut ke bagian di bawah.
+* **Any `TEMPLATE` left:** the project has not finished setup. Run the procedure in [`docs/setup.md`](docs/setup.md) and do not write application code.
+* **No `TEMPLATE`, but a `DRAFT`:** a specification change is waiting for the user's approval. Finish that document first (see `docs/setup.md` section 8); do not write code that depends on it.
+* **All `FINAL` or `N/A`:** continue to the section below.
 
-## Wajib dibaca sebelum mengedit kode
-1. [`docs/rules.md`](docs/rules.md) — aturan wajib & batasan.
-2. [`docs/plan.md`](docs/plan.md) — fase aktif dan apa yang dilarang dikerjakan di fase ini.
-3. [`memory/project-vault/active-context.md`](memory/project-vault/active-context.md) — status terakhir & langkah berikutnya.
+## Required reading before editing code
+1. [`docs/rules.md`](docs/rules.md) — mandatory rules & limits.
+2. [`docs/plan.md`](docs/plan.md) — the active phase and what is forbidden in it.
+3. [`memory/project-vault/active-context.md`](memory/project-vault/active-context.md) — latest status & next steps.
 
-Dokumen lain di `docs/` dibaca sesuai tugas; petanya ada di [`README.md`](README.md) (selama setup belum ditutup: `README.template.md`). Dokumen berstatus `N/A` diabaikan.
+Other documents in `docs/` are read as the task requires; the map is in [`README.md`](README.md) (until setup is closed: `README.template.md`). Documents with status `N/A` are ignored.
 
-## Saat bekerja
-* Jika permintaan atau kode bertentangan dengan isi `docs/`, berhenti dan tanyakan kepada pengguna mana yang benar; jangan memilih sendiri.
-* Jika jawabannya mengubah spesifikasi (arsitektur, model data, kontrak antarmuka, atau kebutuhan): perbarui dokumen di `docs/` dulu, minta persetujuan, baru ubah kodenya.
+## While working
+* If a request or the code contradicts `docs/`, stop and ask the user which is correct; do not choose yourself.
+* If the answer changes the specification (architecture, data model, interface contract, or requirements): update the document in `docs/` first, ask for approval, then change the code.
 
-## Sebelum menutup sesi
-* Perbarui `memory/project-vault/active-context.md`: apa yang selesai, keputusan baru, langkah berikutnya.
+## Before ending the session
+* Update `memory/project-vault/active-context.md`: what was finished, new decisions, next steps.

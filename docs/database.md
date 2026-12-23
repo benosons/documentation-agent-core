@@ -1,57 +1,57 @@
 # Data Model & Interface Contract
 
-> **Fungsi Dokumen:** Mendefinisikan model data (apa yang disimpan dan bagaimana bentuknya), cara data berubah dari waktu ke waktu, serta kontrak antarmuka antar komponen sistem.
+> **Purpose:** Defines the data model (what is stored and in what shape), how data changes over time, and the interface contract between system components.
 >
-> **Status:** `TEMPLATE` *(arti status: [`setup.md`](setup.md))*
+> **Status:** `TEMPLATE` *(status meanings: [`setup.md`](setup.md))*
 
 ---
 
-## 1. Model Data
-* **Bentuk Penyimpanan:** `[Contoh: database relasional, database dokumen, key-value, file lokal, hanya di memori, atau "Tidak menyimpan data"]`
+## 1. Data Model
+* **Storage Form:** `[Example: relational database, document database, key-value, local files, in memory only, or "Stores no data"]`
 
-*Diagram di bawah adalah contoh untuk penyimpanan relasional; ganti dengan entitas proyek. Untuk bentuk lain, gambarkan struktur yang setara (dokumen bersarang, susunan file, skema pesan). Untuk sistem tanpa penyimpanan data, isi `Tidak berlaku — alasan` pada bagian 1 dan 2.*
+*The diagram below is an example for relational storage; replace it with the project's entities. For other forms, draw the equivalent structure (nested documents, file layout, message schema). For a system with no data storage, fill sections 1 and 2 with `Not applicable — reason`.*
 
 ```mermaid
 erDiagram
-    ENTITAS_A ||--o{ ENTITAS_B : memiliki
-    ENTITAS_A {
+    ENTITY_A ||--o{ ENTITY_B : has
+    ENTITY_A {
         id id PK
-        string nama
-        timestamp dibuat_pada
+        string name
+        timestamp created_at
     }
-    ENTITAS_B {
+    ENTITY_B {
         id id PK
-        id entitas_a_id FK
-        timestamp dibuat_pada
+        id entity_a_id FK
+        timestamp created_at
     }
 ```
 
-## 2. Spesifikasi Struktur Data Utama
-*Ulangi blok ini untuk setiap entitas (tabel, koleksi, jenis file, atau jenis pesan).*
+## 2. Main Data Structure Specification
+*Repeat this block for every entity (table, collection, file type, or message type).*
 
-### Entitas: `[nama_entitas]`
-| Field | Tipe Data | Aturan | Keterangan |
+### Entity: `[entity_name]`
+| Field | Data Type | Rules | Notes |
 | :--- | :--- | :--- | :--- |
-| `[Contoh: id]` | `[Contoh: UUID]` | `[Contoh: unik, wajib]` | `[Identifier unik]` |
-| `[Contoh: dibuat_pada]` | `[Contoh: waktu dengan zona]` | `[Contoh: wajib, otomatis]` | `[Waktu pembuatan]` |
+| `[Example: id]` | `[Example: UUID]` | `[Example: unique, required]` | `[Unique identifier]` |
+| `[Example: created_at]` | `[Example: time with zone]` | `[Example: required, automatic]` | `[Creation time]` |
 
-* **Akses Cepat / Indeks:** `[Field yang sering dipakai untuk mencari atau mengurutkan]`
-* **Perubahan Struktur:** `[Bagaimana struktur data diubah tanpa merusak data lama. Contoh: alat migrasi, penomoran versi skema, konversi saat dibaca]`
+* **Fast Access / Indexes:** `[Fields often used to search or sort]`
+* **Structure Changes:** `[How the data structure is changed without breaking old data. Example: migration tool, schema version numbering, conversion on read]`
 
 ---
 
-## 3. Kontrak Antarmuka / API
-*Cara komponen lain atau pihak luar memakai sistem ini: endpoint, perintah, pesan, atau fungsi publik.*
+## 3. Interface Contract / API
+*How other components or outside parties use this system: endpoints, commands, messages, or public functions.*
 
-* **Jenis Antarmuka:** `[Contoh: REST, GraphQL, event/pesan, perintah CLI, fungsi library]`
-* **Alamat Dasar / Titik Masuk:** `[Contoh: /api/v1, nama perintah CLI, atau nama modul publik]`
-* **Format Standar Hasil:** `[Bentuk keluaran yang konsisten untuk sukses dan gagal. Contoh: objek berisi status, data, dan error]`
+* **Interface Type:** `[Example: REST, GraphQL, events/messages, CLI commands, library functions]`
+* **Base Address / Entry Point:** `[Example: /api/v1, the CLI command name, or the public module name]`
+* **Standard Result Format:** `[A consistent output shape for success and failure. Example: an object containing status, data, and error]`
 
-### Daftar Operasi Utama
-| Operasi | Alamat / Nama | Akses | Deskripsi Singkat |
+### Main Operations
+| Operation | Address / Name | Access | Short Description |
 | :--- | :--- | :--- | :--- |
-| `[Contoh: POST]` | `[Contoh: /auth/login]` | `[Publik]` | `[Autentikasi pengguna dan penerbitan token]` |
-| `[Contoh: GET]` | `[Contoh: /resources]` | `[Perlu login]` | `[Mengambil daftar data dengan paginasi]` |
-| `[Contoh: POST]` | `[Contoh: /resources]` | `[Perlu login]` | `[Membuat data baru]` |
+| `[Example: POST]` | `[Example: /auth/login]` | `[Public]` | `[Authenticate the user and issue a token]` |
+| `[Example: GET]` | `[Example: /resources]` | `[Login required]` | `[Fetch a paginated list of data]` |
+| `[Example: POST]` | `[Example: /resources]` | `[Login required]` | `[Create new data]` |
 
-* **Aturan Idempotency & Kode Error:** `[Bagaimana operasi berulang ditangani dan bagaimana kegagalan dilaporkan. Contoh: header Idempotency-Key dan kode HTTP 400/401/403/404/422/429/500; atau exit code untuk CLI]`
+* **Idempotency Rules & Error Codes:** `[How repeated operations are handled and how failures are reported. Example: an Idempotency-Key header and HTTP codes 400/401/403/404/422/429/500; or exit codes for a CLI]`

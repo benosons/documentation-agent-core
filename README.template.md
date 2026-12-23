@@ -1,49 +1,49 @@
-# [Nama Proyek]
+# [Project Name]
 
-> **[Ringkasan 1–2 kalimat tentang produk/aplikasi ini dan masalah utama yang diselesaikan.]**
+> **[A 1–2 sentence summary of this product/application and the main problem it solves.]**
 
-## Status Proyek
-* **Fase Aktif:** `[Fase 1: Nama Fase]` *(acuan resminya `docs/plan.md`)*
-* **Versi:** `v0.1.0`
-* **Tech Stack Utama:** `[Contoh: Next.js + FastAPI + PostgreSQL + Redis]`
+## Project Status
+* **Active Phase:** `[Phase 1: Phase Name]` *(the official reference is `docs/plan.md`)*
+* **Version:** `v0.1.0`
+* **Main Tech Stack:** `[Example: Next.js + FastAPI + PostgreSQL + Redis]`
 
 ---
 
-## Peta Navigasi Dokumentasi (`docs/`)
+## Documentation Map (`docs/`)
 
-Gunakan folder `docs/` sebagai *Single Source of Truth* (sumber kebenaran utama) sebelum menulis kode. AI coding assistant masuk lewat [`AGENTS.md`](AGENTS.md), yang mengarahkannya ke aturan, fase aktif, dan konteks terakhir.
+Use the `docs/` folder as the single source of truth before writing code. AI coding assistants enter through [`AGENTS.md`](AGENTS.md), which points them to the rules, the active phase, and the latest context.
 
-Fitur, kebutuhan, dan skenario saling merujuk lewat ID di `docs/prd.md`: `F-xx` → `FR-xx`/`NFR-xx` → `SC-xx`/`EC-xx`.
+Features, requirements, and scenarios refer to each other by ID in `docs/prd.md`: `F-xx` → `FR-xx`/`NFR-xx` → `SC-xx`/`EC-xx`.
 
-| Urutan Baca | Dokumen | Fokus Utama |
+| Reading Order | Document | Main Focus |
 | :--- | :--- | :--- |
-| **0. Penyiapan** | [`docs/setup.md`](docs/setup.md) | Prosedur mengisi kit ini untuk proyek baru & arti status dokumen. |
-| **1. Aturan & Arah** | [`docs/rules.md`](docs/rules.md) | Aturan wajib, isolasi dependencies, keamanan & privasi. |
-| | [`docs/plan.md`](docs/plan.md) | Fase pengerjaan & syarat lulus tiap fase. |
-| **2. Produk** | [`docs/prd.md`](docs/prd.md) | Masalah, pemakai, fitur, kebutuhan terukur, skenario uji, dan metrik. |
-| | [`docs/design.md`](docs/design.md) | Bentuk interaksi, alur langkah demi langkah, dan penanganan error. |
-| **3. Sistem** | [`docs/architecture.md`](docs/architecture.md) | Tech stack, struktur folder, komponen, alur data, pengujian, lingkungan & rilis. |
-| | [`docs/database.md`](docs/database.md) | Model data dan kontrak antarmuka/API. |
+| **0. Setup** | [`docs/setup.md`](docs/setup.md) | The procedure for filling in this kit for a new project & status meanings. |
+| **1. Rules & Direction** | [`docs/rules.md`](docs/rules.md) | Mandatory rules, dependency isolation, security & privacy. |
+| | [`docs/plan.md`](docs/plan.md) | Work phases & the exit criteria for each. |
+| **2. Product** | [`docs/prd.md`](docs/prd.md) | Problem, users, features, measurable requirements, test scenarios, and metrics. |
+| | [`docs/design.md`](docs/design.md) | Interaction form, step-by-step flow, and error handling. |
+| **3. System** | [`docs/architecture.md`](docs/architecture.md) | Tech stack, folder structure, components, data flows, testing, environments & release. |
+| | [`docs/database.md`](docs/database.md) | Data model and interface contract/API. |
 
 ---
 
-## Quick Start (Lokal)
+## Quick Start (Local)
 
-*Langkah di bawah adalah contoh; sesuaikan dengan `docs/architecture.md` bagian 6 saat penutupan setup.*
+*The steps below are examples; adjust them to `docs/architecture.md` section 6 when closing setup.*
 
-1. **Clone repositori & masuk ke direktori proyek:**
+1. **Clone the repository & enter the project directory:**
    ```bash
-   git clone [URL_REPO]
-   cd [nama-folder-proyek]
+   git clone [REPO_URL]
+   cd [project-folder-name]
    ```
-2. **Siapkan konfigurasi lingkungan:**
+2. **Prepare the environment configuration:**
    ```bash
-   [Contoh: cp .env.example .env]
+   [Example: cp .env.example .env]
    ```
-3. **Jalankan layanan infrastruktur:**
+3. **Start the infrastructure services:**
    ```bash
-   [Contoh: docker compose up -d]
+   [Example: docker compose up -d]
    ```
-4. **Instal dependencies secara terisolasi (lihat `docs/rules.md`) dan jalankan aplikasi:**
-   * `[Contoh backend: python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt]`
-   * `[Contoh frontend: pnpm install && pnpm dev]`
+4. **Install dependencies in isolation (see `docs/rules.md`) and run the application:**
+   * `[Backend example: python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt]`
+   * `[Frontend example: pnpm install && pnpm dev]`

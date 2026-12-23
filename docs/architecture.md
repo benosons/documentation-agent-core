@@ -1,86 +1,86 @@
 # Architecture & Engineering
 
-> **Fungsi Dokumen:** Menjelaskan dengan apa dan bagaimana sistem dibangun: teknologi, struktur repositori, komponen dan batasnya, alur data, standar kode dan pengujian, serta cara menjalankan dan merilisnya.
+> **Purpose:** Describes with what and how the system is built: technology, repository structure, components and their boundaries, data flows, code and testing standards, and how to run and release it.
 >
-> **Status:** `TEMPLATE` *(arti status: [`setup.md`](setup.md))*
+> **Status:** `TEMPLATE` *(status meanings: [`setup.md`](setup.md))*
 
 ---
 
 ## 1. Tech Stack
-*Satu baris per lapisan yang benar-benar ada di sistem ini; tambah atau hapus baris sesuai kebutuhan.*
+*One row per layer that actually exists in this system; add or delete rows as needed.*
 
-| Lapisan | Teknologi / Library | Versi | Alasan Pemilihan |
+| Layer | Technology / Library | Version | Reason |
 | :--- | :--- | :--- | :--- |
-| `[Bahasa & Runtime]` | `[Contoh: Python / TypeScript + Node.js / Go / Dart]` | `[vX.x]` | `[Alasan]` |
-| `[Antarmuka: UI / CLI / API]` | `[Contoh: React / Flutter / framework CLI / framework HTTP]` | `[vX.x]` | `[Alasan]` |
-| `[Logika Inti]` | `[Contoh: framework backend, library domain, engine]` | `[vX.x]` | `[Alasan]` |
-| `[Penyimpanan Data]` | `[Contoh: database relasional, file lokal, key-value store; hapus baris jika tidak ada]` | `[vX.x]` | `[Alasan]` |
-| `[Distribusi]` | `[Contoh: container + server, app store, registry paket, installer]` | `-` | `[Alasan]` |
+| `[Language & Runtime]` | `[Example: Python / TypeScript + Node.js / Go / Dart]` | `[vX.x]` | `[Reason]` |
+| `[Interface: UI / CLI / API]` | `[Example: React / Flutter / CLI framework / HTTP framework]` | `[vX.x]` | `[Reason]` |
+| `[Core Logic]` | `[Example: backend framework, domain library, engine]` | `[vX.x]` | `[Reason]` |
+| `[Data Storage]` | `[Example: relational database, local files, key-value store; delete the row if there is none]` | `[vX.x]` | `[Reason]` |
+| `[Distribution]` | `[Example: container + server, app store, package registry, installer]` | `-` | `[Reason]` |
 
-## 2. Struktur Folder Repositori
-*Ganti isi blok dengan struktur proyek sebenarnya. `docs/`, `memory/`, `AGENTS.md`, dan `CLAUDE.md` bawaan kit dipertahankan.*
+## 2. Repository Folder Structure
+*Replace the block with the real project structure. The kit's `docs/`, `memory/`, `AGENTS.md`, and `CLAUDE.md` are kept.*
 
 ```text
 project-root/
-├── [folder kode sumber]    # Contoh: src/, atau apps/web + apps/api untuk monorepo
-├── [folder pengujian]      # Contoh: tests/
-├── docs/                   # Spesifikasi (sumber kebenaran utama)
-├── memory/                 # Konteks aktif lintas sesi
-├── AGENTS.md               # Titik masuk AI assistant (CLAUDE.md mengimpornya)
+├── [source code folder]    # Example: src/, or apps/web + apps/api for a monorepo
+├── [test folder]           # Example: tests/
+├── docs/                   # Specifications (single source of truth)
+├── memory/                 # Active context across sessions
+├── AGENTS.md               # AI assistant entry point (CLAUDE.md imports it)
 └── README.md
 ```
 
-## 3. Komponen & Batasnya
-*Gunakan Mermaid atau diagram ASCII. Diagram di bawah adalah contoh untuk sistem client-server; ganti seluruhnya sesuai bentuk sistem (satu proses tunggal, pipeline, aplikasi di perangkat, dan lain-lain).*
+## 3. Components & Their Boundaries
+*Use Mermaid or an ASCII diagram. The diagram below is an example for a client-server system; replace it entirely to match the shape of the system (a single process, a pipeline, an on-device application, and so on).*
 
 ```mermaid
 flowchart LR
-    Client[Antarmuka] --> Core[Logika Inti]
-    Core --> Store[(Penyimpanan Data)]
-    Core --> Ext[Layanan Eksternal]
+    Client[Interface] --> Core[Core Logic]
+    Core --> Store[(Data Storage)]
+    Core --> Ext[External Service]
 ```
 
-*Satu baris per kotak di diagram. Kolom "Tidak Boleh" menjaga batas antar komponen.*
+*One row per box in the diagram. The "Must Not" column guards the boundaries between components.*
 
-| Komponen | Tanggung Jawab | Tidak Boleh |
+| Component | Responsibility | Must Not |
 | :--- | :--- | :--- |
-| `[Contoh: Antarmuka]` | `[Menampilkan data, menerima input, validasi awal]` | `[Menyimpan aturan bisnis]` |
-| `[Contoh: Logika Inti]` | `[Aturan bisnis, otorisasi, pemrosesan data]` | `[Bergantung pada detail tampilan]` |
-| `[Contoh: Penyimpanan Data]` | `[Penyimpanan persisten]` | `[Diakses langsung dari antarmuka]` |
-| `[Contoh: Integrasi Eksternal]` | `[Komunikasi dengan layanan pihak ketiga]` | `[Membocorkan format pihak ketiga ke logika inti]` |
+| `[Example: Interface]` | `[Display data, accept input, initial validation]` | `[Hold business rules]` |
+| `[Example: Core Logic]` | `[Business rules, authorization, data processing]` | `[Depend on presentation details]` |
+| `[Example: Data Storage]` | `[Persistent storage]` | `[Be accessed directly from the interface]` |
+| `[Example: External Integration]` | `[Communication with third-party services]` | `[Leak third-party formats into the core logic]` |
 
-## 4. Alur Data Kunci
-1. **Alur `[Nama Alur Utama]`:** `[Urutan langkah dari pemicu sampai hasil. Contoh: pemakai mengirim input → antarmuka memvalidasi → logika inti memproses → data disimpan → hasil dikembalikan]`
-2. **Alur Latar Belakang:** `[Contoh: tugas berat dimasukkan ke antrean → worker mengeksekusi → status diperbarui; atau "Tidak ada"]`
-3. **Alur Saat Gagal:** `[Apa yang dilakukan komponen jika komponen lain tidak tersedia. Contoh: coba ulang, antre, batalkan seluruh operasi]`
+## 4. Key Data Flows
+1. **`[Main Flow Name]` flow:** `[Sequence of steps from trigger to result. Example: user sends input → interface validates → core logic processes → data is stored → result is returned]`
+2. **Background flow:** `[Example: heavy task is queued → worker executes → status is updated; or "None"]`
+3. **Failure flow:** `[What a component does when another component is unavailable. Example: retry, queue, cancel the whole operation]`
 
-## 5. Standar Kode & Pengujian
-* **Linter & Formatter:** `[Contoh: Ruff untuk Python, ESLint/Prettier untuk JS/TS, gofmt untuk Go]`
-* **Penanganan Error & Logging:** `[Pola penanganan kegagalan, format dan tingkatan log]` *(apa yang wajib dan dilarang dicatat ada di `rules.md` bagian 4)*
-* **Jenis Pengujian:** `[Apa yang diuji di tiap tingkat. Contoh: unit test untuk logika inti; integration test dengan penyimpanan data sungguhan; end-to-end mengikuti skenario SC-xx di prd.md bagian 5]`
-* **Perintah Menjalankan Test:** `[Perintah tunggal yang dipakai developer dan agent untuk menjalankan seluruh test]`
+## 5. Code Standards & Testing
+* **Linter & Formatter:** `[Example: Ruff for Python, ESLint/Prettier for JS/TS, gofmt for Go]`
+* **Error Handling & Logging:** `[Failure-handling pattern, log format and levels]` *(what must and must not be logged is in `rules.md` section 4)*
+* **Test Types:** `[What is tested at each level. Example: unit tests for core logic; integration tests against real data storage; end-to-end tests following the SC-xx scenarios in prd.md section 5]`
+* **Test Command:** `[The single command developers and the agent use to run all tests]`
 
-## 6. Lingkungan & Rilis
-*Semua pemasangan mengikuti batas isolasi di `rules.md` bagian 1.*
+## 6. Environments & Release
+*All installation follows the isolation limits in `rules.md` section 1.*
 
-* **Yang Harus Terpasang di Mesin:** `[Alat yang dipasang sekali dan cara memeriksa versinya. Contoh: runtime bahasa, package manager, container runtime]`
-* **Pemasangan Dependencies Proyek:** `[Perintah pemasangan yang terisolasi di folder proyek]`
-* **Layanan Pendukung Lokal:** `[Cara menjalankan layanan yang dibutuhkan saat pengembangan. Contoh: berkas compose, emulator; atau "Tidak ada"]`
-* **Perintah Menjalankan Sistem:** `[Perintah untuk menjalankan sistem di mesin pengembang]`
-* **Variabel Konfigurasi:** `[Daftar setiap variabel yang dibaca sistem beserta kegunaannya, lalu salin menjadi file .env.example di root dengan nilai rahasia dikosongkan. Contoh: APP_ENV, APP_SECRET_KEY, URL dan kunci layanan pihak ketiga; atau "Tidak berlaku — alasan"]`
+* **Required on the Machine:** `[Tools installed once and how to check their version. Example: language runtime, package manager, container runtime]`
+* **Installing Project Dependencies:** `[Install command that stays isolated inside the project folder]`
+* **Local Support Services:** `[How to run the services needed during development. Example: compose file, emulator; or "None"]`
+* **Run Command:** `[Command to run the system on a developer machine]`
+* **Configuration Variables:** `[List every variable the system reads and what it is for, then copy the list into a .env.example file at the root with secret values left empty. Example: APP_ENV, APP_SECRET_KEY, third-party service URLs and keys; or "Not applicable — reason"]`
 
-| Lingkungan | Sumber Kode | Lokasi | Penyimpanan Data |
+| Environment | Code Source | Location | Data Storage |
 | :--- | :--- | :--- | :--- |
-| **Lokal** | `[Contoh: branch kerja]` | `[Contoh: http://localhost:3000, atau mesin pengembang]` | `[Contoh: container lokal]` |
-| **Produksi** | `[Contoh: branch main, atau tag rilis]` | `[Contoh: https://domain.com, app store, registry paket]` | `[Contoh: database produksi]` |
+| **Local** | `[Example: working branch]` | `[Example: http://localhost:3000, or the developer machine]` | `[Example: local container]` |
+| **Production** | `[Example: main branch, or a release tag]` | `[Example: https://domain.com, app store, package registry]` | `[Example: production database]` |
 
-*Tambah baris lingkungan lain bila dipakai (contoh: staging).*
+*Add rows for other environments if used (example: staging).*
 
-* **Pemeriksaan Otomatis Sebelum Digabung:** `[Contoh: lint → test → build; atau "Dijalankan manual"]`
-* **Cara Rilis:** `[Contoh: build → migrasi data → restart → pemeriksaan kesehatan; publikasi ke app store atau registry paket; atau "Rilis manual"]`
-* **Backup & Pemulihan:** `[Apa yang dicadangkan, seberapa sering, dan cara memulihkannya; atau "Tidak berlaku — alasan"]`
+* **Automated Checks Before Merging:** `[Example: lint → test → build; or "Run manually"]`
+* **Release Procedure:** `[Example: build → data migration → restart → health check; publish to an app store or package registry; or "Manual release"]`
+* **Backup & Recovery:** `[What is backed up, how often, and how to restore it; or "Not applicable — reason"]`
 
-## 7. Keputusan Arsitektur (ADR)
-| Tanggal | Keputusan | Alasan Utama | Konsekuensi |
+## 7. Architecture Decisions (ADR)
+| Date | Decision | Main Reason | Consequence |
 | :--- | :--- | :--- | :--- |
-| `[YYYY-MM-DD]` | `[Contoh: satu aplikasi modular untuk fase pertama]` | `[Cepat dikembangkan & mudah dirilis]` | `[Perlu disiplin batas antar modul]` |
+| `[YYYY-MM-DD]` | `[Example: one modular application for the first phase]` | `[Fast to develop and easy to release]` | `[Requires discipline about module boundaries]` |

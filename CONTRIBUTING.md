@@ -1,45 +1,45 @@
-# Panduan Kontribusi
+# Contributing Guide
 
-Terima kasih sudah ingin memperbaiki kit ini. Panduan ini berlaku untuk repositori kit, bukan untuk proyek yang dibangun dengan kit.
+Thank you for wanting to improve this kit. This guide applies to the kit repository, not to projects built with the kit.
 
-## Cara Berkontribusi
+## Ways to Contribute
 
-* **Laporan pemakaian.** Anda memakai kit di sebuah proyek dan menemukan bagian yang membingungkan, tidak cocok, atau membuat agent tersesat. Buka issue dengan template "Laporan pemakaian". Ini kontribusi yang paling dibutuhkan, karena kit ini masih baru dan belum banyak diuji di proyek nyata.
-* **Usulan perubahan.** Anda punya gagasan perbaikan. Buka issue dengan template "Usulan perubahan" lebih dulu, supaya arahnya disepakati sebelum Anda menulis.
-* **Pull request.** Untuk perbaikan kecil (salah ketik, tautan rusak, kalimat ambigu) boleh langsung. Untuk perubahan isi atau prosedur, rujuk issue yang sudah disepakati.
+* **Usage report.** You used the kit on a project and found a part that was confusing, did not fit, or led the agent astray. Open an issue with the "Usage report" template. This is the contribution needed most, because the kit is new and has not been tested on many real projects.
+* **Change proposal.** You have an idea for an improvement. Open an issue with the "Change proposal" template first, so the direction is agreed before you write.
+* **Pull request.** Small fixes (typos, broken links, ambiguous sentences) can go straight in. For changes to content or procedure, refer to the agreed issue.
 
-## Alur Pull Request
+## Pull Request Flow
 
-1. Fork repositori, lalu buat branch dari `main`.
-2. Kerjakan satu perubahan per pull request.
-3. Jalankan pemeriksaan di bagian "Sebelum Mengirim".
-4. Buka pull request ke `main` dan isi templatenya. Perubahan masuk setelah disetujui pemelihara; tidak ada push langsung ke `main`.
-5. Tulis pesan commit dengan format Conventional Commits, misalnya `docs: perjelas aturan N/A di setup.md`.
+1. Fork the repository, then create a branch from `main`.
+2. Make one change per pull request.
+3. Run the checks in "Before Submitting".
+4. Open a pull request against `main` and fill in the template. Changes are merged after a maintainer approves; there are no direct pushes to `main`.
+5. Write commit messages in Conventional Commits format, for example `docs: clarify the N/A rule in setup.md`.
 
-## Prinsip Isi yang Wajib Dijaga
+## Content Principles That Must Hold
 
-Pull request yang melanggar salah satu prinsip ini tidak akan digabung, sebaik apa pun isinya.
+A pull request that breaks any of these principles will not be merged, however good its content.
 
-1. **Netral.** Kit harus bisa dipakai untuk proyek jenis apa pun. Nama teknologi, framework, atau bentuk sistem tertentu hanya boleh muncul di dalam placeholder berlabel `Contoh:`. Jangan menambah aturan atau bagian yang hanya masuk akal untuk satu jenis proyek.
-2. **Placeholder, bukan isi.** Dokumen di `docs/` adalah kerangka. Jangan mengisinya dengan spesifikasi proyek sungguhan, termasuk sebagai ilustrasi.
-3. **Satu fakta, satu tempat.** Setiap hal punya satu dokumen pemilik; dokumen lain merujuknya. Sebelum menambah bagian, periksa tabel pembagian topik di `docs/setup.md` bagian 2. Jika perubahan Anda menggeser kepemilikan sebuah topik, perbarui tabel itu.
-4. **Format kepala tetap.** Setiap file di `docs/` (kecuali `setup.md`) diawali judul, baris `> **Fungsi Dokumen:**`, lalu baris `> **Status:**` yang memuat tepat satu nilai status. Agent bergantung pada format ini.
-5. **Path dan nama file tetap.** `AGENTS.md`, `docs/setup.md`, `docs/rules.md`, `docs/plan.md`, dan `memory/project-vault/active-context.md` dirujuk dari banyak tempat. Mengganti namanya berarti memperbarui semua rujukan dalam pull request yang sama.
-6. **Bisa diikuti secara harfiah.** Instruksi untuk agent ditulis sehingga dua agent berbeda akan melakukan hal yang sama. Hindari kata seperti "seperlunya" atau "bila dirasa perlu" tanpa kriteria.
-7. **Ringkas.** Kit ini dibaca agent di setiap sesi. Setiap kalimat tambahan punya biaya; tambahkan hanya yang mengubah perilaku.
+1. **Neutral.** The kit must work for any type of project. Names of specific technologies, frameworks, or system shapes may only appear inside placeholders labelled `Example:`. Do not add rules or sections that only make sense for one type of project.
+2. **Placeholders, not content.** The documents in `docs/` are skeletons. Do not fill them with a real project's specification, not even as an illustration.
+3. **One fact, one place.** Everything has one owning document; other documents refer to it. Before adding a section, check the topic table in `docs/setup.md` section 2. If your change moves ownership of a topic, update that table.
+4. **Fixed header format.** Every file in `docs/` (except `setup.md`) starts with a title, a `> **Purpose:**` line, then a `> **Status:**` line holding exactly one status value. Agents depend on this format.
+5. **Fixed paths and file names.** `AGENTS.md`, `docs/setup.md`, `docs/rules.md`, `docs/plan.md`, and `memory/project-vault/active-context.md` are referenced from many places. Renaming one means updating every reference in the same pull request.
+6. **Can be followed literally.** Instructions for agents are written so that two different agents would do the same thing. Avoid words like "as needed" or "where appropriate" without a criterion.
+7. **Concise.** Agents read this kit in every session. Every extra sentence has a cost; add only what changes behavior.
 
-## Sebelum Mengirim
+## Before Submitting
 
-* Semua tautan relatif di file yang Anda ubah mengarah ke file yang ada.
-* Setiap rujukan bernomor (misalnya "`plan.md` bagian 3") masih menunjuk bagian yang benar.
-* Baris status di semua dokumen masih terbaca: `grep -rn "^> \*\*Status:\*\*" docs/` menghasilkan 6 baris, masing-masing dengan satu nilai status.
-* Jika Anda mengubah `docs/setup.md` atau `AGENTS.md`: telusuri prosedur setup dari awal untuk minimal satu jenis proyek yang bukan aplikasi web (misalnya alat CLI), dan tulis hasilnya di deskripsi pull request.
-* Tambahkan satu baris di `CHANGELOG.md` di bawah "Belum Dirilis".
+* Every relative link in the files you changed points to a file that exists.
+* Every numbered reference (for example "`plan.md` section 3") still points to the right section.
+* The status lines in all documents are still readable: `grep -rn "^> \*\*Status:\*\*" docs/` returns 6 lines, each with one status value.
+* If you changed `docs/setup.md` or `AGENTS.md`: walk through the setup procedure from the start for at least one type of project that is not a web application (for example a CLI tool), and write the result in the pull request description.
+* Add one line to `CHANGELOG.md` under "Unreleased".
 
-## Bahasa
+## Language
 
-Isi kit ditulis dalam Bahasa Indonesia. Istilah teknis yang lazim dipakai dalam bahasa Inggris (misalnya *commit*, *pull request*, *placeholder*) dibiarkan apa adanya.
+The kit is written in English.
 
-## Lisensi Kontribusi
+## Contribution License
 
-Dengan mengirim kontribusi, Anda setuju kontribusi itu dilisensikan di bawah lisensi MIT yang sama dengan repositori ini.
+By submitting a contribution, you agree that it is licensed under the same MIT license as this repository.

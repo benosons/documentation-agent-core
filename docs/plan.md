@@ -1,33 +1,33 @@
 # Execution Plan
 
-> **Fungsi Dokumen:** Peta pengerjaan bertahap beserta syarat lulus tiap fase, untuk mencegah pekerjaan melebar di luar fase aktif.
+> **Purpose:** The phased work map with exit criteria for each phase, to keep work from spreading beyond the active phase.
 >
-> **Status:** `TEMPLATE` *(arti status: [`setup.md`](setup.md))*
+> **Status:** `TEMPLATE` *(status meanings: [`setup.md`](setup.md))*
 
 ---
 
-## 1. Peta Fase
-*Jumlah dan nama fase bebas; proyek kecil boleh satu fase. Status yang sah: `Planned`, `In Progress`, `Done`. Hanya satu fase yang boleh `In Progress`.*
+## 1. Phase Map
+*The number and names of phases are free; a small project may have one phase. Valid statuses: `Planned`, `In Progress`, `Done`. Only one phase may be `In Progress`.*
 
-| Fase | Nama Fase | Fokus Utama | Target Selesai | Status |
+| Phase | Phase Name | Main Focus | Target Date | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Fase 1** | `[Contoh: Inti]` | `[Membangun alur inti dan memvalidasinya ke pemakai awal]` | `[Tanggal / minggu, atau "-"]` | `Planned` |
-| **Fase 2** | `[Contoh: Perluasan]` | `[Fitur pelengkap yang ditunda dari Fase 1]` | `[Tanggal / minggu, atau "-"]` | `Planned` |
+| **Phase 1** | `[Example: Core]` | `[Build the core flow and validate it with early users]` | `[Date / week, or "-"]` | `Planned` |
+| **Phase 2** | `[Example: Expansion]` | `[Supporting features deferred from Phase 1]` | `[Date / week, or "-"]` | `Planned` |
 
-## 2. Rincian Fase
-*Ulangi blok di bawah untuk setiap fase. Setiap butir pekerjaan merujuk ID fitur atau kebutuhan di `prd.md`.*
+## 2. Phase Details
+*Repeat the block below for every phase. Each work item refers to a feature or requirement ID in `prd.md`.*
 
-### Fase 1: `[Nama Fase]`
-* **Yang Dikerjakan:**
-  - [ ] `[Contoh: menyiapkan repositori dan lingkungan terisolasi]`
-  - [ ] `[Contoh: F-01 — alur inti (FR-01)]`
-* **Yang Dilarang Dikerjakan di Fase Ini:**
-  * `[Contoh: F-02 dan seluruh fitur yang belum dibutuhkan untuk memvalidasi alur inti]`
-* **Syarat Lulus:**
-  * `[Kriteria terukur. Contoh: seluruh skenario SC/EC untuk kebutuhan Fase 1 lulus tanpa bug kritis]`
+### Phase 1: `[Phase Name]`
+* **In Scope:**
+  - [ ] `[Example: set up the repository and the isolated environment]`
+  - [ ] `[Example: F-01 — core flow (FR-01)]`
+* **Forbidden in This Phase:**
+  * `[Example: F-02 and every feature not yet needed to validate the core flow]`
+* **Exit Criteria:**
+  * `[Measurable criteria. Example: all SC/EC scenarios for Phase 1 requirements pass with no critical bugs]`
 
-## 3. Aturan Pindah Fase
-1. Agent mengusulkan pindah fase dengan menunjukkan bukti tiap butir syarat lulus; pemilik proyek yang memutuskan.
-2. Setelah disetujui: ubah status fase lama menjadi `Done` dan fase berikutnya menjadi `In Progress` di tabel bagian 1.
-3. Dokumen ini adalah acuan fase aktif. Perbarui `README.md` dan `memory/project-vault/active-context.md` agar sama dengannya.
-4. Setelah fase terakhir `Done`, pekerjaan baru memerlukan fase baru di dokumen ini lebih dulu.
+## 3. Phase Transition Rules
+1. The agent proposes moving to the next phase by showing evidence for each exit criterion; the project owner decides.
+2. Once approved: change the old phase's status to `Done` and the next phase's to `In Progress` in the table in section 1.
+3. This document is the reference for the active phase. Update `README.md` and `memory/project-vault/active-context.md` to match it.
+4. After the last phase is `Done`, new work requires a new phase in this document first.

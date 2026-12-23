@@ -1,16 +1,16 @@
-## Apa yang berubah
+## What changed
 
-<!-- Ringkas, dan sebutkan issue terkait bila ada. -->
+<!-- Keep it short, and mention the related issue if there is one. -->
 
-## Mengapa
+## Why
 
-## Pemeriksaan
+## Checks
 
-- [ ] Isi tetap netral: nama teknologi hanya muncul di placeholder berlabel `Contoh:`.
-- [ ] Tidak ada fakta yang kini tertulis di dua dokumen; tabel pembagian topik di `docs/setup.md` bagian 2 masih benar.
-- [ ] Format kepala dokumen dan baris status tidak berubah (6 baris status, satu nilai per baris).
-- [ ] Semua tautan relatif dan rujukan bernomor yang tersentuh masih benar.
-- [ ] `CHANGELOG.md` diperbarui di bawah "Belum Dirilis".
-- [ ] Jika `docs/setup.md` atau `AGENTS.md` berubah: prosedur setup sudah ditelusuri ulang untuk minimal satu jenis proyek non-web, dan hasilnya ditulis di bawah.
+- [ ] Content stays neutral: technology names only appear in placeholders labelled `Example:`.
+- [ ] No fact is now written in two documents; the topic table in `docs/setup.md` section 2 is still correct.
+- [ ] Document header format and status lines are unchanged (6 status lines, one value per line).
+- [ ] Every relative link and numbered reference touched is still correct.
+- [ ] `CHANGELOG.md` is updated under "Unreleased".
+- [ ] If `docs/setup.md` or `AGENTS.md` changed: the setup procedure was walked through again for at least one non-web project type, and the result is written below.
 
-## Hasil penelusuran setup (bila berlaku)
+## Setup walkthrough result (if applicable)

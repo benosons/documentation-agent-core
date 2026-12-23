@@ -1,4 +1,4 @@
-# Contoh untuk proyek Python / Node.js / PHP. Sesuaikan dengan stack proyek saat penutupan setup (docs/setup.md bagian 7).
+# Example for Python / Node.js / PHP projects. Adjust to the project stack when closing setup (docs/setup.md section 7).
 
 # Environment & Secrets
 .env
@@ -20,12 +20,12 @@ dist/
 build/
 .next/
 
-# State alat catatan (contoh: Obsidian). Catatan .md tetap masuk Git, state UI tidak.
+# Note-tool state (example: Obsidian). The .md notes go into Git, UI state does not.
 memory/**/.obsidian/workspace.json
 memory/**/.obsidian/workspace-mobile.json
 memory/**/.obsidian/cache
 
-# Indeks alat konteks kode (contoh: CodeGraph)
+# Code-context tool index (example: CodeGraph)
 .codegraph/
 
 # OS & Editor

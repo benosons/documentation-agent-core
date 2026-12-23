@@ -1,48 +1,48 @@
 # Documentation Agent Core
 
-Starter kit dokumentasi untuk membangun aplikasi atau sistem apa pun bersama agent AI.
+A documentation starter kit for building any application or system together with an AI agent.
 
-Kit ini berisi kerangka spesifikasi yang masih kosong beserta prosedur mengisinya. Salin ke proyek baru, isi bersama agent (diwawancarai atau menulis sendiri), dan agent baru menulis kode setelah spesifikasinya Anda setujui. Isinya tidak terikat pada bahasa pemrograman, framework, atau jenis sistem tertentu.
+The kit contains empty specification skeletons and the procedure for filling them in. Copy it into a new project, fill it in with the agent (by interview or by writing it yourself), and the agent only writes code after you approve the specification. Its content is not tied to any programming language, framework, or type of system.
 
-## Untuk Siapa
+## Who It Is For
 
-* Developer atau tim yang membangun perangkat lunak dengan bantuan AI coding assistant dan ingin agent bekerja dari spesifikasi tertulis, bukan dari tebakan.
-* Proyek jenis apa pun: web, mobile, desktop, CLI, library, layanan backend, sistem internal.
+* Developers or teams building software with an AI coding assistant who want the agent to work from a written specification, not from guesses.
+* Any type of project: web, mobile, desktop, CLI, library, backend service, internal system.
 
-## Cara Kerjanya
+## How It Works
 
-* **Status dokumen.** Setiap dokumen di `docs/` berstatus `TEMPLATE`, `DRAFT`, `FINAL`, atau `N/A`. Agent memeriksa status ini di awal setiap sesi dan tidak menulis kode selama spesifikasi belum disetujui.
-* **Dua cara mengisi.** Agent mewawancarai Anda dan menulis dokumennya, atau Anda menulis sendiri lalu agent memeriksanya.
-* **Keterlacakan.** Fitur (`F-xx`) diturunkan menjadi kebutuhan (`FR-xx`), lalu menjadi skenario uji (`SC-xx`), sehingga setiap baris kode bisa dilacak ke alasan bisnisnya.
-* **Pengerjaan bertahap.** Fase dan syarat lulusnya ditulis di depan, sehingga agent tidak mengerjakan fitur yang belum waktunya.
-* **Memori lintas sesi.** Satu file konteks aktif diperbarui di akhir setiap sesi, sehingga sesi berikutnya tidak mulai dari nol.
+* **Document status.** Every document in `docs/` has status `TEMPLATE`, `DRAFT`, `FINAL`, or `N/A`. The agent checks this at the start of every session and writes no code while the specification is not approved.
+* **Two ways to fill it in.** The agent interviews you and writes the documents, or you write them yourself and the agent reviews them.
+* **Traceability.** Features (`F-xx`) are broken down into requirements (`FR-xx`), then into test scenarios (`SC-xx`), so every line of code can be traced to its reason.
+* **Phased work.** Phases and their exit criteria are written up front, so the agent does not build features before their time.
+* **Memory across sessions.** One active-context file is updated at the end of every session, so the next session does not start from zero.
 
-## Memulai
+## Getting Started
 
-1. Salin isi repositori ini sebagai folder proyek baru, tanpa folder `.git`-nya, lalu buat repositori sendiri bila memakai Git.
-2. Buka folder itu di AI coding assistant dan kirim pesan: **"Mulai setup proyek."** Assistant membaca [`AGENTS.md`](AGENTS.md), mendapati dokumen masih berstatus `TEMPLATE`, lalu menjalankan [`docs/setup.md`](docs/setup.md).
-   * `AGENTS.md` dibaca otomatis oleh banyak assistant; `CLAUDE.md` membuat Claude Code ikut membacanya. Jika assistant Anda tidak membaca keduanya, awali pesan dengan: "Baca AGENTS.md dan ikuti."
-3. Pilih cara mengisi, boleh dicampur per dokumen:
-   * **Diwawancarai agent:** jawab pertanyaannya; agent yang menulis dokumen.
-   * **Mengisi sendiri:** ganti placeholder di dokumen, ubah baris statusnya dari `TEMPLATE` menjadi `DRAFT`, lalu minta agent memeriksa.
-4. Setujui tiap dokumen agar statusnya menjadi `FINAL`. Setelah semua `FINAL` atau `N/A`, agent menutup setup: mengganti README ini dengan README proyek Anda, menyingkirkan file milik kit, lalu mulai mengerjakan Fase 1.
+1. Copy the contents of this repository as a new project folder, without its `.git` folder, then create your own repository if you use Git.
+2. Open the folder in your AI coding assistant and send the message: **"Start project setup."** The assistant reads [`AGENTS.md`](AGENTS.md), finds the documents still at `TEMPLATE`, and runs [`docs/setup.md`](docs/setup.md).
+   * `AGENTS.md` is read automatically by many assistants; `CLAUDE.md` makes Claude Code read it too. If your assistant reads neither, start your message with: "Read AGENTS.md and follow it."
+3. Choose how to fill it in; you may mix per document:
+   * **Interviewed by the agent:** answer its questions; the agent writes the documents.
+   * **Fill it in yourself:** replace the placeholders in a document, change its status line from `TEMPLATE` to `DRAFT`, then ask the agent to review it.
+4. Approve each document so its status becomes `FINAL`. Once all are `FINAL` or `N/A`, the agent closes setup: it replaces this README with your project's README, removes the kit's own files, and starts work on Phase 1.
 
-## Isi Kit
+## What Is in the Kit
 
-| Lokasi | Isi |
+| Location | Contents |
 | :--- | :--- |
-| [`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md) | Titik masuk agent AI. |
-| [`docs/setup.md`](docs/setup.md) | Prosedur mengisi kit, arti status, dan pembagian topik antar dokumen. |
-| `docs/` lainnya | Enam kerangka spesifikasi: produk & kebutuhan, desain, arsitektur, data, aturan & keamanan, dan rencana. Petanya ada di [`README.template.md`](README.template.md). |
-| [`README.template.md`](README.template.md) | Kerangka README untuk proyek Anda; menggantikan file ini saat setup ditutup. |
-| `memory/project-vault/` | Catatan konteks aktif lintas sesi. |
+| [`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md) | The AI agent's entry point. |
+| [`docs/setup.md`](docs/setup.md) | The procedure for filling in the kit, status meanings, and how topics are divided between documents. |
+| The rest of `docs/` | Six specification skeletons: product & requirements, design, architecture, data, rules & security, and plan. The map is in [`README.template.md`](README.template.md). |
+| [`README.template.md`](README.template.md) | The README skeleton for your project; it replaces this file when setup is closed. |
+| `memory/project-vault/` | Active-context notes across sessions. |
 
-File `LICENSE`, `CONTRIBUTING.md`, `CHANGELOG.md`, dan folder `.github/` adalah milik kit, bukan bagian dari proyek Anda; semuanya disingkirkan saat setup ditutup.
+The `LICENSE`, `CONTRIBUTING.md`, and `CHANGELOG.md` files and the `.github/` folder belong to the kit, not to your project; all are removed when setup is closed.
 
-## Berkontribusi
+## Contributing
 
-Laporan pemakaian adalah kontribusi yang paling berharga: jenis proyek yang Anda bangun, bagian setup yang membingungkan, dan placeholder yang tidak cocok. Lihat [`CONTRIBUTING.md`](CONTRIBUTING.md).
+Usage reports are the most valuable contribution: the type of project you built, the parts of setup that were confusing, and the placeholders that did not fit. See [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
-## Lisensi
+## License
 
-[MIT](LICENSE). Dokumen yang Anda hasilkan dengan mengisi kit ini sepenuhnya milik Anda, dan tidak perlu mencantumkan lisensi atau atribusi kit.
+[MIT](LICENSE). The documents you produce by filling in this kit are entirely yours, and do not need to carry the kit's license or attribution.

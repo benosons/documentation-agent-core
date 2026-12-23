@@ -1,122 +1,122 @@
-# Setup: Mengisi Kit Ini untuk Proyek Baru
+# Setup: Filling In This Kit for a New Project
 
-> **Fungsi Dokumen:** Prosedur mengubah seluruh placeholder di `docs/` menjadi spesifikasi proyek nyata. Dijalankan sekali di awal proyek, oleh agent AI bersama pengguna. Selama prosedur ini belum selesai, kode aplikasi belum boleh ditulis.
+> **Purpose:** The procedure for turning every placeholder in `docs/` into a real project specification. Run once at the start of a project, by the AI agent together with the user. Until this procedure is finished, no application code may be written.
 >
-> **"Pengguna" di dokumen ini** berarti orang yang bekerja bersama agent dan berhak menyetujui dokumen (pemilik proyek), bukan pemakai akhir produk yang dibangun.
+> **"User" in this document** means the person working with the agent who has the right to approve documents (the project owner), not the end user of the product being built.
 
 ---
 
-## 1. Status Dokumen
-Setiap file di `docs/` (kecuali file ini) punya baris `> **Status:**` di kepalanya. Hanya empat nilai yang sah:
+## 1. Document Status
+Every file in `docs/` (except this one) has a `> **Status:**` line in its header. Only four values are valid:
 
-| Status | Arti | Boleh jadi dasar kode? |
+| Status | Meaning | May code be based on it? |
 | :--- | :--- | :--- |
-| `TEMPLATE` | Belum diisi; isinya masih placeholder dan contoh bawaan kit. | Tidak |
-| `DRAFT` | Sudah diisi, belum disetujui pengguna. | Tidak |
-| `FINAL` | Disetujui pengguna. | Ya |
-| `N/A` | Tidak relevan untuk proyek ini. Tulis alasannya di baris yang sama: `N/A — alasan`. File tidak dihapus. | Diabaikan |
+| `TEMPLATE` | Not filled in; still contains the kit's placeholders and examples. | No |
+| `DRAFT` | Filled in, not yet approved by the user. | No |
+| `FINAL` | Approved by the user. | Yes |
+| `N/A` | Not relevant to this project. Write the reason on the same line: `N/A — reason`. The file is not deleted. | Ignored |
 
-Cara memeriksa: cari baris yang diawali `> **Status:**` di semua file `docs/`. Contoh di shell POSIX: `grep -rn "^> \*\*Status:\*\*" docs/`; di shell lain pakai pencarian teks yang setara. Baris status hanya memuat satu nilai status, jadi hasilnya bisa dibaca langsung.
+How to check: find the lines that start with `> **Status:**` in every file in `docs/`. Example in a POSIX shell: `grep -rn "^> \*\*Status:\*\*" docs/`; in other shells use an equivalent text search. A status line holds exactly one status value, so the result can be read directly.
 
-Setup selesai jika semua dokumen berstatus `FINAL` atau `N/A`.
+Setup is complete when every document has status `FINAL` or `N/A`.
 
-* **Wajib `FINAL`:** `prd.md`, `architecture.md`, `rules.md`, `plan.md`. Bagian di dalamnya yang tidak relevan diisi `Tidak berlaku — alasan`.
-* **`design.md` boleh `N/A`** jika sistem tidak dipakai manusia secara langsung (contoh: proses latar).
-* **`database.md` boleh `N/A`** hanya jika sistem tidak menyimpan data *dan* tidak punya antarmuka yang dipanggil pihak lain.
+* **Must be `FINAL`:** `prd.md`, `architecture.md`, `rules.md`, `plan.md`. Items inside them that do not apply are filled with `Not applicable — reason`.
+* **`design.md` may be `N/A`** if no person uses the system directly (example: a background process).
+* **`database.md` may be `N/A`** only if the system stores no data *and* has no interface called by another party.
 
-## 2. Aturan Membaca Placeholder
-* Teks dalam kurung siku, misalnya `[Nama Fitur]` atau `[Contoh: ...]`, adalah placeholder: ganti seluruhnya, termasuk kurungnya.
-* Nama teknologi, diagram, dan baris tabel bawaan kit adalah **contoh**. Ganti atau hapus sesuai bentuk sistem yang dibangun (web, mobile, desktop, CLI, library, layanan data, perangkat, dan lain-lain).
-* Judul bagian dan struktur dokumen dipertahankan. Bagian yang tidak relevan diisi `Tidak berlaku — alasan`, bukan dihapus.
-* ID (`F-xx`, `FR-xx`, `NFR-xx`, `SC-xx`, `EC-xx`) harus saling merujuk sesuai butir Keterlacakan di `rules.md` bagian 2.
-* **Satu fakta, satu tempat.** Jika suatu hal sudah ditulis di dokumen pemiliknya, dokumen lain cukup merujuk nama file dan bagian atau ID-nya, tidak menyalin isinya. Topik yang muncul di beberapa dokumen dibagi menurut sudut pandang:
+## 2. Rules for Reading Placeholders
+* Text in square brackets, such as `[Feature Name]` or `[Example: ...]`, is a placeholder: replace all of it, including the brackets.
+* Technology names, diagrams, and table rows that ship with the kit are **examples**. Replace or delete them to match the shape of the system being built (web, mobile, desktop, CLI, library, data service, device, and so on).
+* Section headings and document structure are kept. A section that does not apply is filled with `Not applicable — reason`, not deleted.
+* IDs (`F-xx`, `FR-xx`, `NFR-xx`, `SC-xx`, `EC-xx`) must refer to each other as described in the Traceability item in `rules.md` section 2.
+* **One fact, one place.** If something is already written in its owning document, other documents only refer to the file name and section or ID; they do not copy the content. Topics that appear in several documents are divided by point of view:
 
-  | Topik | Dokumen dan sudut pandangnya |
+  | Topic | Documents and their point of view |
   | :--- | :--- |
-  | Alur pemakaian | `prd.md` fitur yang dibutuhkan dan skenario ujinya · `design.md` apa yang dialami pemakai langkah demi langkah · `architecture.md` komponen apa yang bekerja |
-  | Perilaku saat gagal | `prd.md` target terukur (NFR) dan kasus ujinya (EC) · `design.md` apa yang dilihat pemakai · `architecture.md` apa yang dilakukan komponen |
-  | Antarmuka | `design.md` pengalaman dari sisi pemakai · `database.md` kontrak persisnya (operasi, argumen, format hasil, kode error) |
-  | Siapa pemakainya | `prd.md` persona dan kebutuhannya · `rules.md` peran dan hak aksesnya, dengan nama yang sama |
-  | Layanan pihak ketiga | `prd.md` layanan apa yang dibutuhkan dan batas biayanya · `architecture.md` batas integrasi dan variabel konfigurasinya |
-  | Teknologi | `architecture.md` pilihan, versi, dan cara menjalankannya · `rules.md` batas yang tidak boleh dilanggar |
-  | Pencatatan (log) | `architecture.md` cara mencatat · `rules.md` apa yang wajib dan dilarang dicatat |
-  | Fitur dan waktu | `prd.md` daftar fitur · `plan.md` pembagian ke fase |
-  | Keberhasilan | `prd.md` metrik produk · `plan.md` syarat lulus fase |
+  | Usage flow | `prd.md` the features needed and their test scenarios · `design.md` what the user goes through step by step · `architecture.md` which components do the work |
+  | Behavior on failure | `prd.md` the measurable target (NFR) and its test cases (EC) · `design.md` what the user sees · `architecture.md` what the components do |
+  | Interface | `design.md` the experience from the user's side · `database.md` the exact contract (operations, arguments, result format, error codes) |
+  | Who the users are | `prd.md` personas and their needs · `rules.md` roles and access rights, under the same names |
+  | Third-party services | `prd.md` which services are needed and the cost limit · `architecture.md` the integration boundary and configuration variables |
+  | Technology | `architecture.md` choices, versions, and how to run them · `rules.md` limits that must not be crossed |
+  | Logging | `architecture.md` how to log · `rules.md` what must and must not be logged |
+  | Features and time | `prd.md` the feature list · `plan.md` the split into phases |
+  | Success | `prd.md` product metrics · `plan.md` phase exit criteria |
 
-## 3. Langkah Awal (Agent)
-1. Periksa status semua dokumen.
-2. Jika masih ada `TEMPLATE`, tanyakan kepada pengguna jalur mana yang dipakai:
-   * **Jalur A — Wawancara:** agent bertanya, agent yang menulis.
-   * **Jalur B — Isi manual:** pengguna yang menulis, agent yang memeriksa.
-3. Kedua jalur boleh dicampur per dokumen (misalnya pengguna menulis `prd.md` sendiri, sisanya diwawancarai).
-4. Setelah `prd.md` selesai, tentukan bersama pengguna apakah proyek ini butuh dokumen tambahan khusus domain (lihat bagian 9).
-5. Setup boleh berlangsung lebih dari satu sesi. Di akhir setiap sesi, catat posisi setup di `memory/project-vault/active-context.md`: dokumen terakhir yang dikerjakan, pertanyaan yang masih terbuka, dan jalur yang dipilih.
+## 3. First Steps (Agent)
+1. Check the status of every document.
+2. If any is still `TEMPLATE`, ask the user which path to use:
+   * **Path A — Interview:** the agent asks, the agent writes.
+   * **Path B — Manual fill:** the user writes, the agent reviews.
+3. The two paths may be mixed per document (for example, the user writes `prd.md` and is interviewed for the rest).
+4. After `prd.md` is done, decide with the user whether this project needs an extra domain-specific document (see section 9).
+5. Setup may span more than one session. At the end of each session, record the setup position in `memory/project-vault/active-context.md`: the last document worked on, questions still open, and the path chosen.
 
-## 4. Urutan Pengisian
-Dokumen di bawah bergantung pada dokumen di atasnya, jadi kerjakan berurutan.
+## 4. Filling Order
+Each document depends on the ones above it, so work in order.
 
-| No | Dokumen | Menjawab | Bergantung pada |
+| No | Document | Answers | Depends on |
 | :--- | :--- | :--- | :--- |
-| 1 | `prd.md` | Apa yang dibangun, untuk siapa, mengapa, dan bagaimana membuktikannya | — |
-| 2 | `design.md` | Bagaimana pemakai berinteraksi | 1 |
-| 3 | `architecture.md` | Dibangun dengan apa, komponennya, cara menjalankan dan merilis | 1 |
-| 4 | `database.md` | Model data dan kontrak antarmuka | 1, 3 |
-| 5 | `rules.md` | Aturan wajib dan ketentuan keamanan | 1, 3, 4 |
-| 6 | `plan.md` | Urutan pengerjaan dan syarat pindah fase | 1 |
+| 1 | `prd.md` | What is built, for whom, why, and how to prove it | — |
+| 2 | `design.md` | How users interact | 1 |
+| 3 | `architecture.md` | What it is built with, its components, how to run and release it | 1 |
+| 4 | `database.md` | Data model and interface contract | 1, 3 |
+| 5 | `rules.md` | Mandatory rules and security requirements | 1, 3, 4 |
+| 6 | `plan.md` | Work order and phase exit criteria | 1 |
 
-## 5. Jalur A — Wawancara
-Untuk setiap dokumen, sesuai urutan di atas:
+## 5. Path A — Interview
+For each document, in the order above:
 
-1. **Tanya relevansi dulu** jika dokumen itu boleh `N/A`. Jika tidak relevan, tandai `N/A — alasan` dan lanjut.
-2. **Bertanya dari placeholder.** Placeholder di dokumen itu adalah daftar pertanyaannya. Jangan tanyakan hal yang sudah terjawab oleh dokumen sebelumnya atau oleh jawaban pengguna sebelumnya; turunkan sendiri dan minta konfirmasi.
-3. **Sedikit demi sedikit.** Paling banyak tiga pertanyaan per giliran, dengan bahasa pengguna, bukan istilah teknis yang belum mereka pakai.
-4. **Jika pengguna tidak tahu atau menyerahkan keputusan,** usulkan satu pilihan konkret beserta alasannya, dan tulis di dokumen dengan awalan `Usulan agent —` sampai disetujui; awalan itu dihapus saat pengguna menyetujui.
-5. **Tulis, lalu tandai `DRAFT`.** Tunjukkan ringkasan isi dokumen kepada pengguna.
-6. **Setelah pengguna menyetujui, tandai `FINAL`** dan lanjut ke dokumen berikutnya.
+1. **Ask about relevance first** if the document may be `N/A`. If it is not relevant, mark it `N/A — reason` and move on.
+2. **Ask from the placeholders.** The placeholders in the document are the list of questions. Do not ask what an earlier document or an earlier answer already settles; derive it yourself and ask for confirmation.
+3. **A little at a time.** At most three questions per turn, in the user's language, not technical terms they have not used.
+4. **If the user does not know or hands the decision over,** propose one concrete option with its reason, and write it in the document with the prefix `Agent proposal —` until approved; the prefix is removed when the user approves.
+5. **Write, then mark `DRAFT`.** Show the user a summary of the document.
+6. **After the user approves, mark `FINAL`** and move to the next document.
 
-Jangan mengarang isi untuk mempercepat. Hal yang belum diputuskan ditulis `Belum diputuskan — [apa yang ditunggu]` dan dokumennya tetap `DRAFT`.
+Do not invent content to go faster. Anything not yet decided is written as `Undecided — [what is pending]` and the document stays `DRAFT`.
 
-## 6. Jalur B — Isi Manual
-Pengguna mengisi dokumen sendiri dan mengubah statusnya menjadi `DRAFT`. Agent lalu memeriksa setiap dokumen `DRAFT`:
+## 6. Path B — Manual Fill
+The user fills in the documents and changes their status to `DRAFT`. The agent then reviews every `DRAFT` document:
 
-1. **Placeholder tersisa.** Cari kurung siku yang belum diganti:
+1. **Leftover placeholders.** Search for square brackets that were not replaced:
    `grep -rnE --exclude=setup.md '\[[^]x ][^]]*\]([^(]|$)' docs/`
-   Perintah ini contoh untuk shell POSIX. Tidak semua hasil adalah placeholder: kurung siku juga sah dipakai di diagram, kode, atau teks biasa (misalnya `perintah [opsi]`); nilai sendiri.
-2. **Contoh bawaan kit yang tertinggal.** Teknologi, tabel, atau operasi contoh yang tidak cocok dengan `architecture.md` bagian 1.
-3. **Keterlacakan.** Setiap `F-xx` punya minimal satu `FR-xx`; setiap `FR-xx` berprioritas `Must Have` punya minimal satu skenario.
-4. **Pertentangan antar-dokumen.** Misalnya fitur di `plan.md` tidak ada di `prd.md`, atau peran di `rules.md` tidak cocok dengan persona di `prd.md`.
+   This command is an example for a POSIX shell. Not every match is a placeholder: square brackets are also legitimate in diagrams, code, or ordinary text (for example `command [options]`); judge each one.
+2. **Leftover kit examples.** Example technologies, tables, or operations that do not match `architecture.md` section 1.
+3. **Traceability.** Every `F-xx` has at least one `FR-xx`; every `FR-xx` with priority `Must Have` has at least one scenario.
+4. **Contradictions between documents.** For example, a feature in `plan.md` that is not in `prd.md`, or a role in `rules.md` that does not match a persona in `prd.md`.
 
-Laporkan temuan sebagai daftar; jangan memperbaiki diam-diam. Setelah pengguna membereskan atau menyetujui perbaikan agent, tandai `FINAL`.
+Report findings as a list; do not fix them silently. After the user resolves them or approves the agent's fixes, mark the document `FINAL`.
 
-## 7. Penutupan Setup
-Setelah semua dokumen `FINAL` atau `N/A`:
+## 7. Closing Setup
+Once every document is `FINAL` or `N/A`:
 
-1. Ganti `README.md` milik kit dengan README proyek: timpa `README.md` dengan isi `README.template.md`, hapus `README.template.md`, lalu isi nama proyek, ringkasan, fase aktif, tech stack, dan langkah Quick Start yang sesuai `architecture.md` bagian 6.
-2. Singkirkan file milik kit yang bukan bagian proyek: `LICENSE`, `CONTRIBUTING.md`, `CHANGELOG.md`, dan folder `.github/`. Hapus, atau ganti dengan milik proyek jika proyek membutuhkannya (tanyakan lisensi proyek kepada pengguna; jangan mewarisi lisensi kit tanpa keputusan mereka).
-3. Sesuaikan `.gitignore` dengan stack di `architecture.md` bagian 1. Jika proyek memakai Git dan repositorinya belum ada, tawarkan kepada pengguna untuk membuatnya.
-4. Ubah status Fase 1 di `plan.md` menjadi `In Progress`.
-5. Isi `memory/project-vault/active-context.md` dengan fase aktif dan langkah pertama, menggantikan catatan posisi setup.
-6. Pastikan tidak ada placeholder tersisa di `README.md` dan `active-context.md`.
-7. Mulai pengerjaan sesuai `plan.md`, dengan aturan di `rules.md`.
+1. Replace the kit's `README.md` with the project README: overwrite `README.md` with the contents of `README.template.md`, delete `README.template.md`, then fill in the project name, summary, active phase, tech stack, and Quick Start steps that match `architecture.md` section 6.
+2. Remove the kit's own files that are not part of the project: `LICENSE`, `CONTRIBUTING.md`, `CHANGELOG.md`, and the `.github/` folder. Delete them, or replace them with the project's own if the project needs them (ask the user about the project's license; do not inherit the kit's license without their decision).
+3. Adjust `.gitignore` to the stack in `architecture.md` section 1. If the project uses Git and has no repository yet, offer to create one.
+4. Change the status of Phase 1 in `plan.md` to `In Progress`.
+5. Fill `memory/project-vault/active-context.md` with the active phase and the first step, replacing the setup position notes.
+6. Make sure no placeholders remain in `README.md` and `active-context.md`.
+7. Start work according to `plan.md`, under the rules in `rules.md`.
 
-## 8. Setelah Setup
-Dokumen `FINAL` tetap boleh berubah, dengan aturan *spec-first* di `rules.md` bagian 2: ubah dokumennya dulu, minta persetujuan pengguna, baru ubah kodenya. Selama perubahan belum disetujui, status dokumen kembali ke `DRAFT`.
+## 8. After Setup
+A `FINAL` document may still change, under the *spec-first* rule in `rules.md` section 2: change the document first, ask for the user's approval, then change the code. Until the change is approved, the document's status goes back to `DRAFT`.
 
-Dokumen `DRAFT` setelah setup selesai **bukan** tanda untuk mengulang setup. Yang tertahan hanya kode yang bergantung pada perubahan itu; pekerjaan lain boleh berjalan.
+A `DRAFT` document after setup is complete is **not** a signal to redo setup. Only code that depends on that change is held; other work may continue.
 
-## 9. Dokumen Tambahan Khusus Domain
-Enam dokumen bawaan mencakup kebutuhan umum perangkat lunak. Jika proyek punya aspek penting yang tidak punya tempat di sana, buat dokumen baru di `docs/`; jangan memaksakannya ke dokumen yang tidak cocok.
+## 9. Extra Domain-Specific Documents
+The six built-in documents cover the common needs of software. If the project has an important aspect with no place in them, create a new document in `docs/`; do not force it into a document that does not fit.
 
-| Jenis Proyek | Contoh Dokumen Tambahan | Isi |
+| Project Type | Example Extra Document | Contents |
 | :--- | :--- | :--- |
-| Data / Machine Learning | `data.md` | Sumber & lisensi dataset, pembagian data, metrik evaluasi, ambang lulus model |
-| Embedded / IoT | `hardware.md` | Perangkat target, pin & protokol, batas daya dan memori, cara flashing |
-| Game | `game-design.md` | Mekanik inti, aturan, progresi, aset |
-| Integrasi / Migrasi | `integration.md` | Sistem asal & tujuan, pemetaan data, rencana cut-over dan rollback |
+| Data / Machine Learning | `data.md` | Dataset sources & licenses, data splits, evaluation metrics, model pass threshold |
+| Embedded / IoT | `hardware.md` | Target device, pins & protocols, power and memory limits, flashing procedure |
+| Game | `game-design.md` | Core mechanics, rules, progression, assets |
+| Integration / Migration | `integration.md` | Source & target systems, data mapping, cut-over and rollback plan |
 
-Aturan dokumen tambahan:
+Rules for extra documents:
 
-1. Kepala dokumen mengikuti format bawaan: judul, baris `> **Fungsi Dokumen:**`, lalu baris `> **Status:**`, agar ikut terperiksa oleh perintah status.
-2. Isinya terukur dan bisa diuji, dengan ID sendiri bila perlu dirujuk (contoh: `DR-01` untuk kebutuhan data).
-3. Tambahkan barisnya ke peta navigasi README proyek (`README.template.md` selama setup belum ditutup) dan ke urutan pengisian di bagian 4.
-4. Dokumen tambahan tunduk pada aturan yang sama: harus `FINAL` sebelum kode yang bergantung padanya ditulis.
+1. The header follows the built-in format: title, a `> **Purpose:**` line, then a `> **Status:**` line, so the status command picks it up.
+2. Its content is measurable and testable, with its own IDs where it needs to be referenced (example: `DR-01` for data requirements).
+3. Add its row to the navigation map in the project README (`README.template.md` until setup is closed) and to the filling order in section 4.
+4. Extra documents follow the same rule: they must be `FINAL` before code that depends on them is written.
