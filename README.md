@@ -33,9 +33,9 @@ Kit ini berisi kerangka spesifikasi yang masih kosong beserta prosedur mengisiny
 | :--- | :--- |
 | [`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md) | Titik masuk agent AI. |
 | [`docs/setup.md`](docs/setup.md) | Prosedur mengisi kit, arti status, dan pembagian topik antar dokumen. |
-| `docs/` lainnya | Dua belas kerangka spesifikasi dan satu dokumen strategi memori. Petanya ada di [`README.template.md`](README.template.md). |
+| `docs/` lainnya | Enam kerangka spesifikasi: produk & kebutuhan, desain, arsitektur, data, aturan & keamanan, dan rencana. Petanya ada di [`README.template.md`](README.template.md). |
 | [`README.template.md`](README.template.md) | Kerangka README untuk proyek Anda; menggantikan file ini saat setup ditutup. |
-| `memory/project-vault/` | Catatan konteks aktif dan log sesi. |
+| `memory/project-vault/` | Catatan konteks aktif lintas sesi. |
 
 File `LICENSE`, `CONTRIBUTING.md`, `CHANGELOG.md`, dan folder `.github/` adalah milik kit, bukan bagian dari proyek Anda; semuanya disingkirkan saat setup ditutup.
 

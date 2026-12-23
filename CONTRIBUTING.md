@@ -32,7 +32,7 @@ Pull request yang melanggar salah satu prinsip ini tidak akan digabung, sebaik a
 
 * Semua tautan relatif di file yang Anda ubah mengarah ke file yang ada.
 * Setiap rujukan bernomor (misalnya "`plan.md` bagian 3") masih menunjuk bagian yang benar.
-* Baris status di semua dokumen masih terbaca: `grep -rn "^> \*\*Status:\*\*" docs/` menghasilkan 13 baris, masing-masing dengan satu nilai status.
+* Baris status di semua dokumen masih terbaca: `grep -rn "^> \*\*Status:\*\*" docs/` menghasilkan 6 baris, masing-masing dengan satu nilai status.
 * Jika Anda mengubah `docs/setup.md` atau `AGENTS.md`: telusuri prosedur setup dari awal untuk minimal satu jenis proyek yang bukan aplikasi web (misalnya alat CLI), dan tulis hasilnya di deskripsi pull request.
 * Tambahkan satu baris di `CHANGELOG.md` di bawah "Belum Dirilis".
 

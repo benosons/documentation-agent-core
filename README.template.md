@@ -13,30 +13,23 @@
 
 Gunakan folder `docs/` sebagai *Single Source of Truth* (sumber kebenaran utama) sebelum menulis kode. AI coding assistant masuk lewat [`AGENTS.md`](AGENTS.md), yang mengarahkannya ke aturan, fase aktif, dan konteks terakhir.
 
-Fitur, kebutuhan, dan skenario saling merujuk lewat ID: `F-xx` (`prd.md`) → `FR-xx`/`NFR-xx` (`srs.md`) → `SC-xx`/`EC-xx` (`scenario.md`).
+Fitur, kebutuhan, dan skenario saling merujuk lewat ID di `docs/prd.md`: `F-xx` → `FR-xx`/`NFR-xx` → `SC-xx`/`EC-xx`.
 
 | Urutan Baca | Dokumen | Fokus Utama |
 | :--- | :--- | :--- |
 | **0. Penyiapan** | [`docs/setup.md`](docs/setup.md) | Prosedur mengisi kit ini untuk proyek baru & arti status dokumen. |
-| **1. Aturan & Arah** | [`docs/rules.md`](docs/rules.md) | Aturan wajib coding, isolasi dependencies, & batasan proyek. |
-| | [`docs/plan.md`](docs/plan.md) | Roadmap fase pengerjaan & kriteria lulus tiap fase (*Phase-Gate*). |
-| **2. Produk & Bisnis** | [`docs/prd.md`](docs/prd.md) | Visi produk, target pengguna, fitur utama, dan KPI. |
-| | [`docs/business.md`](docs/business.md) | Nilai proyek, biaya & keberlanjutan, model pendapatan (jika ada), dan strategi adopsi. |
-| | [`docs/srs.md`](docs/srs.md) | Spesifikasi kebutuhan fungsional & non-fungsional sistem. |
-| **3. Desain & Skenario** | [`docs/design.md`](docs/design.md) | Jenis antarmuka, alur interaksi langkah demi langkah, dan penanganan error. |
-| | [`docs/scenario.md`](docs/scenario.md) | Skenario penggunaan (*happy path*, *edge cases*, atau bank konten). |
-| **4. Teknis & Sistem** | [`docs/architecture.md`](docs/architecture.md) | Diagram arsitektur, tanggung jawab komponen, & alur data end-to-end. |
-| | [`docs/database.md`](docs/database.md) | Model data, struktur entitas, dan kontrak antarmuka/API. |
-| | [`docs/technical.md`](docs/technical.md) | Detail tech stack, struktur folder, standar kode, & testing. |
-| | [`docs/environment.md`](docs/environment.md) | Prasyarat lokal, variabel lingkungan, matriks lingkungan, dan alur rilis. |
-| | [`docs/security.md`](docs/security.md) | Privasi data, kontrol akses, permukaan serangan, & penanganan insiden. |
-| **5. Memori & Konteks** | [`docs/memory.md`](docs/memory.md) | Strategi konteks AI: spesifikasi, catatan memori, dan konteks kode. |
+| **1. Aturan & Arah** | [`docs/rules.md`](docs/rules.md) | Aturan wajib, isolasi dependencies, keamanan & privasi. |
+| | [`docs/plan.md`](docs/plan.md) | Fase pengerjaan & syarat lulus tiap fase. |
+| **2. Produk** | [`docs/prd.md`](docs/prd.md) | Masalah, pemakai, fitur, kebutuhan terukur, skenario uji, dan metrik. |
+| | [`docs/design.md`](docs/design.md) | Bentuk interaksi, alur langkah demi langkah, dan penanganan error. |
+| **3. Sistem** | [`docs/architecture.md`](docs/architecture.md) | Tech stack, struktur folder, komponen, alur data, pengujian, lingkungan & rilis. |
+| | [`docs/database.md`](docs/database.md) | Model data dan kontrak antarmuka/API. |
 
 ---
 
 ## Quick Start (Lokal)
 
-*Langkah di bawah adalah contoh; sesuaikan dengan `docs/environment.md` saat penutupan setup.*
+*Langkah di bawah adalah contoh; sesuaikan dengan `docs/architecture.md` bagian 6 saat penutupan setup.*
 
 1. **Clone repositori & masuk ke direktori proyek:**
    ```bash

@@ -7,7 +7,7 @@
 ---
 
 ## 1. Bentuk Interaksi & Prinsip Desain
-* **Bentuk Interaksi:** `[Bagaimana pemakai berinteraksi pada platform target di srs.md bagian 1. Contoh: layar sentuh, layar dengan mouse/keyboard, perintah teks, pemanggilan dari kode, suara]`
+* **Bentuk Interaksi:** `[Bagaimana pemakai berinteraksi pada platform target di prd.md bagian 4. Contoh: layar sentuh, layar dengan mouse/keyboard, perintah teks, pemanggilan dari kode, suara]`
 * **Karakter / Tone:** `[Contoh: bersih dan ringkas, ramah, formal, playful]`
 * **Identitas Visual:** *(isi `Tidak berlaku — alasan` untuk antarmuka non-visual)*
   * Warna Utama & Kegunaannya: `[Contoh: primary, aksen, latar, status sukses/peringatan/error]`
@@ -26,7 +26,7 @@
 ## 3. Spesifikasi Interaksi
 * **Konteks Pemakaian & Perbedaannya:** `[Di mana dan dengan apa sistem dipakai, serta apa yang berbeda di tiap konteks. Contoh: desktop dengan mouse/keyboard vs ponsel dengan sentuhan; terminal interaktif vs dipanggil dari skrip]`
 * **Umpan Balik Sistem:** `[Bagaimana pemakai tahu sistem sedang bekerja, berhasil, atau menunggu. Contoh: indikator proses, pesan konfirmasi, keadaan kosong]`
-* **Cara Memenuhi Target Kemudahan Pakai:** `[Rancangan yang dipakai untuk memenuhi NFR terkait di srs.md bagian 3. Contoh: kontras warna, ukuran area sentuh, navigasi keyboard, teks bantuan, keluaran yang bisa dibaca mesin]`
+* **Cara Memenuhi Target Kemudahan Pakai:** `[Rancangan yang dipakai untuk memenuhi NFR terkait di prd.md bagian 4. Contoh: kontras warna, ukuran area sentuh, navigasi keyboard, teks bantuan, keluaran yang bisa dibaca mesin]`
 
 ## 4. Penanganan Error di Antarmuka
 * **Prinsip Pesan Error:** `[Contoh: jelas, sopan, tanpa kode teknis mentah, menyebut apa yang bisa dilakukan pemakai]`

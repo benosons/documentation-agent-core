@@ -8,6 +8,19 @@ Proyek yang sudah menyalin kit tidak ikut berubah saat kit diperbarui; catatan i
 
 *Belum ada perubahan sejak versi terakhir.*
 
+## 0.2.0 — 2026-12-23
+
+### Diubah
+* Dokumen di `docs/` diringkas dari tiga belas menjadi tujuh: `prd.md` kini memuat kebutuhan (`FR`/`NFR`), skenario uji (`SC`/`EC`), dan batasan proyek; `architecture.md` memuat tech stack, standar kode, pengujian, lingkungan, dan rilis; `rules.md` memuat keamanan dan privasi.
+* Dokumen wajib `FINAL` menjadi `prd.md`, `architecture.md`, `rules.md`, `plan.md`; `design.md` dan `database.md` boleh `N/A`.
+* `plan.md` memakai satu blok rincian yang diulang per fase.
+
+### Dihapus
+* `business.md`, `srs.md`, `scenario.md`, `technical.md`, `environment.md`, `security.md`, dan `memory.md` (isinya yang masih dipakai dilebur ke dokumen di atas; ritual sesi ada di `AGENTS.md`).
+* Matriks harga, strategi adopsi dan retensi, user stories, bank konten, dan folder `memory/project-vault/sessions/` serta `archive/`.
+
+**Bagi proyek yang sudah memakai 0.1.0:** tidak perlu pindah; perubahan ini hanya memengaruhi salinan kit yang baru.
+
 ## 0.1.0 — 2026-12-18
 
 Versi awal.
