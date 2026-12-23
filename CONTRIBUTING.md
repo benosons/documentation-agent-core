@@ -2,6 +2,8 @@
 
 Thank you for wanting to improve this kit. This guide applies to the kit repository, not to projects built with the kit.
 
+The kit ships in two languages with identical structure: `doc_en/` (English) and `doc_id/` (Indonesian). Paths below are relative to either folder.
+
 ## Ways to Contribute
 
 * **Usage report.** You used the kit on a project and found a part that was confusing, did not fit, or led the agent astray. Open an issue with the "Usage report" template. This is the contribution needed most, because the kit is new and has not been tested on many real projects.
@@ -32,13 +34,13 @@ A pull request that breaks any of these principles will not be merged, however g
 
 * Every relative link in the files you changed points to a file that exists.
 * Every numbered reference (for example "`plan.md` section 3") still points to the right section.
-* The status lines in all documents are still readable: `grep -rn "^> \*\*Status:\*\*" docs/` returns 6 lines, each with one status value.
+* The status lines in all documents are still readable: `grep -rn "^> \*\*Status:\*\*" doc_en/docs/ doc_id/docs/` returns 12 lines (6 per language), each with one status value.
 * If you changed `docs/setup.md` or `AGENTS.md`: walk through the setup procedure from the start for at least one type of project that is not a web application (for example a CLI tool), and write the result in the pull request description.
 * Add one line to `CHANGELOG.md` under "Unreleased".
 
 ## Language
 
-The kit is written in English.
+Every change to content or procedure is made in both `doc_en/` and `doc_id/` in the same pull request, so the two stay identical in structure, section numbers, and IDs. If you cannot write one of the languages, say so in the pull request and a maintainer will add it. Files at the repository root are written in English.
 
 ## Contribution License
 

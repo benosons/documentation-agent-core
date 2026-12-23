@@ -7,8 +7,9 @@ Projects that already copied the kit do not change when the kit is updated; this
 ## Unreleased
 
 ### Changed
-* The kit is now written in English, including the header marker (`Purpose`), the example label (`Example:`), and the literal markers (`Not applicable — reason`, `Agent proposal —`, `Undecided —`).
-* Issue templates renamed to "Usage report" and "Change proposal", with labels `usage-report` and `proposal`.
+* The kit now ships in two languages as two self-contained folders: `doc_en/` (English) and `doc_id/` (Indonesian). Copy one folder as the project root.
+* The kit's own files (`LICENSE`, `CONTRIBUTING.md`, `CHANGELOG.md`, `.github/`) stay at the repository root and are no longer copied into projects, so the setup closing step that removed them is gone.
+* Root files and issue templates are in English; issue templates renamed to "Usage report" and "Change proposal", with labels `usage-report` and `proposal`.
 
 ## 0.2.0 — 2026-12-23
 

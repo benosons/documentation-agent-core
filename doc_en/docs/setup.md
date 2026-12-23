@@ -92,12 +92,11 @@ Report findings as a list; do not fix them silently. After the user resolves the
 Once every document is `FINAL` or `N/A`:
 
 1. Replace the kit's `README.md` with the project README: overwrite `README.md` with the contents of `README.template.md`, delete `README.template.md`, then fill in the project name, summary, active phase, tech stack, and Quick Start steps that match `architecture.md` section 6.
-2. Remove the kit's own files that are not part of the project: `LICENSE`, `CONTRIBUTING.md`, `CHANGELOG.md`, and the `.github/` folder. Delete them, or replace them with the project's own if the project needs them (ask the user about the project's license; do not inherit the kit's license without their decision).
-3. Adjust `.gitignore` to the stack in `architecture.md` section 1. If the project uses Git and has no repository yet, offer to create one.
-4. Change the status of Phase 1 in `plan.md` to `In Progress`.
-5. Fill `memory/project-vault/active-context.md` with the active phase and the first step, replacing the setup position notes.
-6. Make sure no placeholders remain in `README.md` and `active-context.md`.
-7. Start work according to `plan.md`, under the rules in `rules.md`.
+2. Adjust `.gitignore` to the stack in `architecture.md` section 1. If the project uses Git and has no repository yet, offer to create one.
+3. Change the status of Phase 1 in `plan.md` to `In Progress`.
+4. Fill `memory/project-vault/active-context.md` with the active phase and the first step, replacing the setup position notes.
+5. Make sure no placeholders remain in `README.md` and `active-context.md`.
+6. Start work according to `plan.md`, under the rules in `rules.md`.
 
 ## 8. After Setup
 A `FINAL` document may still change, under the *spec-first* rule in `rules.md` section 2: change the document first, ask for the user's approval, then change the code. Until the change is approved, the document's status goes back to `DRAFT`.
